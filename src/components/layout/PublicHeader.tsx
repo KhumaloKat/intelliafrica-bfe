@@ -104,7 +104,7 @@ export function PublicHeader({ user }: { user: HeaderUser }) {
         <div className="ct-wrap">
           <nav aria-label="Utility">
             <Link href="/courses">Courses</Link>
-            <Link href="/learning-paths">Certificate training</Link>
+            <Link href="/learning-paths">Career path</Link>
             <Link href="/contact">Contact</Link>
           </nav>
           <div>

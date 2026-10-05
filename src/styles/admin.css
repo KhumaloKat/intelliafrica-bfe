@@ -973,15 +973,20 @@
 .admin-page-head h1,
 .admin-page-head h2,
 .admin-main > h1,
-.admin-stat strong,
 .admin-form label,
 .admin-btn-secondary,
-.admin-btn-ghost,
+.admin-btn-ghost {
+  color: var(--text-primary, #e8edf3);
+}
+
 .admin-card,
 .admin-card p,
 .admin-card li,
-.admin-card strong {
-  color: var(--text-primary, #e8edf3);
+.admin-card strong,
+.admin-stat,
+.admin-stat strong,
+.admin-table td {
+  color: #e8edf3;
 }
 
 .admin-sidebar nav a,
@@ -989,11 +994,14 @@
 .admin-top-actions a,
 .admin-top-actions button,
 .admin-empty,
-.admin-muted,
 .admin-page-head p,
-.admin-table th,
 .admin-meta {
   color: var(--text-secondary, #c5d0db);
+}
+
+.admin-table th,
+.admin-table .admin-muted {
+  color: #9aa8b6;
 }
 
 .admin-filters input,
