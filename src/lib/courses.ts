@@ -1,5 +1,8 @@
 import { resolveCourseSlug } from "./course-slug-aliases";
 import { courseImages } from "./course-images";
+import { awsCredentialCourses } from "./aws-paths";
+import { azureCredentialCourses } from "./azure-paths";
+import { googleCredentialCourses } from "./google-paths";
 
 export type CourseModule = {
   title: string;
@@ -1117,6 +1120,9 @@ export const courses: Course[] = [
       { title: "Module 4 — Proposal", lessons: ["Evidence", "Risk", "Follow-up measure"] },
     ],
   }),
+  ...googleCredentialCourses(),
+  ...azureCredentialCourses(),
+  ...awsCredentialCourses(),
 ];
 
 export const legacyDroneCourseSlugs = [

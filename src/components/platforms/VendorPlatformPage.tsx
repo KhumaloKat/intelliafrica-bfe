@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
+import { AwsPathList } from "@/components/aws/AwsPathList";
+import { AzurePathList } from "@/components/azure/AzurePathList";
+import { GooglePathList } from "@/components/google/GooglePathList";
 import { groupCoursesByTier } from "@/lib/course-tiers";
 import type { Course } from "@/lib/courses";
 import type { PlatformPageConfig } from "@/lib/platform-pages";
@@ -27,13 +30,14 @@ export function VendorPlatformPage({ page, courses }: VendorPlatformPageProps) {
             </Link>
           </div>
         </div>
-        <div className="vp-art" aria-hidden="true">
-          <span className="vp-shape vp-shape-a" />
-          <span className="vp-shape vp-shape-b" />
-          <span className="vp-shape vp-shape-c" />
-          <span className="vp-shape vp-shape-d" />
+        <div className="vp-art">
+          <Image className="vp-art-photo" src={page.image} alt="" fill sizes="(min-width: 900px) 48vw, 100vw" />
         </div>
       </section>
+
+      {page.slug === "google-cloud" ? <GooglePathList /> : null}
+      {page.slug === "azure" ? <AzurePathList /> : null}
+      {page.slug === "aws" ? <AwsPathList /> : null}
 
       <section className="vp-board" id="sequence">
         <div className="vp-board-inner">

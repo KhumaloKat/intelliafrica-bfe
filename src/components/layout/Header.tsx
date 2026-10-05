@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { logoutAction } from "@/lib/auth/actions";
+import { PublicHeader } from "@/components/layout/PublicHeader";
 import { site } from "@/lib/data";
 
 export type HeaderUser = {
@@ -36,15 +37,20 @@ const NAV_ITEMS: NavItem[] = [
   },
   { label: "Courses", href: "/courses" },
   {
-    label: "Learning Paths",
+    label: "Certificate training",
     href: "/learning-paths",
     image: "/images/cloud/analytics.jpg",
     children: [
       { label: "Cloud Engineer", href: "/learning-paths#cloud-engineer", note: "Infrastructure and automation" },
       { label: "Cloud Architect", href: "/learning-paths#cloud-architect", note: "Design and trade-offs" },
+      { label: "DevOps Engineer", href: "/learning-paths#devops-engineer", note: "Pipelines and delivery" },
       { label: "AI Engineer", href: "/learning-paths#ai-engineer", note: "AI features in the cloud" },
       { label: "Data Engineer", href: "/learning-paths#data-engineer", note: "Pipelines and databases" },
+      { label: "Machine Learning Engineer", href: "/learning-paths#machine-learning-engineer", note: "Models and deployment" },
       { label: "Cloud Security Engineer", href: "/learning-paths#cloud-security-engineer", note: "Identity and operations" },
+      { label: "Network Engineer", href: "/learning-paths#network-engineer", note: "Cloud networking" },
+      { label: "Database Engineer", href: "/learning-paths#database-engineer", note: "Databases and administration" },
+      { label: "Generative AI Builder", href: "/learning-paths#generative-ai-builder", note: "Generative systems" },
       { label: "FinOps Practitioner", href: "/learning-paths#finops-practitioner", note: "Cost visibility" },
     ],
   },
@@ -191,6 +197,10 @@ export function Header({ user }: { user: HeaderUser }) {
   };
 
   const headerClass = `header-area header-sticky${sticky ? " background-header" : ""}`;
+
+  if (!isStudentLms) {
+    return <PublicHeader user={user} />;
+  }
 
   return (
     <header className={headerClass}>

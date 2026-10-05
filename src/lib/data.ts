@@ -7,9 +7,9 @@ export type {
 export const site = {
   name: "Intelliafrica Cloud & AI",
   shortName: "Intelliafrica",
-  tagline: "Cloud & AI courses and professional training",
+  tagline: "Cloud, AI and digital skills transformation",
   description:
-    "Intelliafrica Cloud & AI is a professional training platform for cloud computing, artificial intelligence, data, DevOps, security, and FinOps.",
+    "Intelliafrica Cloud & AI helps organisations design, migrate, secure, and operate AWS, Microsoft Azure, and Google Cloud environments, and trains the people who work with those platforms. Vendor names are the technology taught, not a partnership, and a course does not award a vendor certification.",
 };
 
 export const contactInfo = {
@@ -68,7 +68,7 @@ export const applications = [
     slug: "cloud-platforms",
     title: "Cloud Platforms",
     category: "Cloud",
-    image: "/images/landing/cloud-platforms.webp",
+    image: "/images/areas/cloud-platforms.jpg",
     shortDescription:
       "Training on AWS, Microsoft Azure, and Google Cloud, from foundations through architecture.",
   },
@@ -84,7 +84,7 @@ export const applications = [
     slug: "data",
     title: "Data and Analytics",
     category: "Data",
-    image: "/images/landing/ai-and-data.webp",
+    image: "/images/cloud/analytics.jpg",
     shortDescription:
       "Data engineering, pipelines, databases, and analytics on cloud platforms.",
   },
@@ -92,7 +92,7 @@ export const applications = [
     slug: "devops",
     title: "DevOps and Automation",
     category: "DevOps",
-    image: "/images/landing/devops.webp",
+    image: "/images/areas/devops.jpg",
     shortDescription:
       "Delivery workflows, infrastructure as code, automation, and containers.",
   },
@@ -100,7 +100,7 @@ export const applications = [
     slug: "security",
     title: "Cloud Security",
     category: "Security",
-    image: "/images/landing/security.webp",
+    image: "/images/areas/security.jpg",
     shortDescription:
       "Identity, secure architecture, and day-to-day cloud security operations.",
   },
@@ -108,20 +108,24 @@ export const applications = [
     slug: "finops",
     title: "FinOps",
     category: "FinOps",
-    image: "/images/cloud/analytics.jpg",
+    image: "/images/areas/finops.jpg",
     shortDescription:
       "Cloud cost visibility, allocation, and optimisation without a certification claim.",
   },
 ];
 
 export const enquirySubjects = [
-  "Course Enquiry",
-  "Cloud Training",
-  "AI Training",
-  "Enterprise Training",
-  "Government Training",
-  "Partnership",
-  "General Enquiry",
+  "Cloud assessment",
+  "Cloud migration",
+  "Managed cloud",
+  "Cybersecurity",
+  "AI and data",
+  "FinOps",
+  "Course enquiry",
+  "Corporate training",
+  "University or government training",
+  "Talent introduction",
+  "General enquiry",
 ] as const;
 
 export const aboutContent = {
@@ -148,7 +152,7 @@ export const aboutContent = {
     },
     {
       title: "Careers",
-      body: "Learning paths suggest a sequence of courses for roles such as cloud engineer, data engineer, and AI engineer. They are study routes, not job guarantees or professional licences.",
+      body: "Career paths suggest a sequence of courses for roles such as cloud engineer, data engineer, and AI engineer. They are study routes, not job guarantees or professional licences.",
     },
   ],
 };
@@ -214,7 +218,7 @@ export const pathwaySteps = [
   { title: "Practice", text: "Apply the workflow in exercises and, where enrolled, in lesson material." },
   { title: "Prepare", text: "Use the curriculum as preparation. Vendor exams are separate unless a cohort states otherwise." },
   { title: "Validate", text: "Check understanding against the learning outcomes. This site does not issue an accredited award by default." },
-  { title: "Advance", text: "Move along a learning path into architecture, engineering, security, or cost." },
+  { title: "Advance", text: "Move along a career path into architecture, engineering, security, or cost." },
 ];
 
 export const featuredCourseSlugs = [

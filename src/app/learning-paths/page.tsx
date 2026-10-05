@@ -6,7 +6,7 @@ import { getPublishedLearningPaths } from "@/lib/server/learning-paths";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Learning paths",
+  title: "Certificate training",
   description: `Study routes on ${site.name} for cloud, data, AI, security, and FinOps roles.`,
 };
 

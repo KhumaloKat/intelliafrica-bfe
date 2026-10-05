@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import type { Course } from "@/lib/data";
+import { AwsCoursePaths } from "@/components/aws/AwsCoursePaths";
+import { AzureCoursePaths } from "@/components/azure/AzureCoursePaths";
+import { GoogleCoursePaths } from "@/components/google/GoogleCoursePaths";
 import { CourseHero } from "@/components/courses/CourseHero";
 import { CourseOverview } from "@/components/courses/CourseOverview";
 import { LearningOutcomes } from "@/components/courses/LearningOutcomes";
@@ -31,11 +34,14 @@ export function CourseDetail({
           <div className="course-studio-grid">
             <div className="course-studio-main">
               <CourseOverview course={course} />
+              <GoogleCoursePaths slug={course.slug} />
+              <AzureCoursePaths slug={course.slug} />
+              <AwsCoursePaths slug={course.slug} />
               <LearningOutcomes course={course} />
               <CourseCurriculum course={course} />
               {learningPaths.length > 0 ? (
                 <section className="course-section" aria-labelledby="paths-heading">
-                  <h2 id="paths-heading">Learning paths</h2>
+                  <h2 id="paths-heading">Certificate training</h2>
                   <p>This course appears in the following study routes.</p>
                   <ul className="course-list">
                     {learningPaths.map((path) => (

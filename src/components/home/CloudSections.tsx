@@ -10,7 +10,7 @@ export function CloudSections() {
 
       <section className="cloud-section cloud-section-soft" id="pathway">
         <div className="container">
-          <p className="cloud-kicker">Learning pathway</p>
+          <p className="cloud-kicker">Career path</p>
           <h2>How a learner moves through the academy.</h2>
           <ol className="home-steps">
             {pathwaySteps.map((step) => (

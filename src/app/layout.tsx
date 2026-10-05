@@ -7,6 +7,10 @@ import "@/styles/next-adaptations.css";
 import "@/styles/brand.css";
 import "@/styles/cloud.css";
 import "@/styles/vendor-platforms.css";
+import "@/styles/cloudthat-layout.css";
+import "@/styles/google-paths.css";
+import "@/styles/azure-paths.css";
+import "@/styles/aws-paths.css";
 
 export const metadata: Metadata = {
   title: {
