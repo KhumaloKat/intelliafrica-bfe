@@ -1,0 +1,146 @@
+.ia-chat {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.ia-chat-launcher {
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: #1267e5;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(6, 27, 62, 0.28);
+  cursor: pointer;
+}
+
+.ia-chat-launcher svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.ia-chat-panel {
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(640px, calc(100vh - 110px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  color: #10213d;
+  border: 1px solid #dce6f4;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(6, 27, 62, 0.22);
+}
+
+.ia-chat-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 12px;
+  background: #061b3e;
+  color: #fff;
+}
+
+.ia-chat-head strong {
+  display: block;
+  font-size: 15px;
+}
+
+.ia-chat-head p {
+  margin: 2px 0 0;
+  color: #d5e2f2;
+  font-size: 12px;
+}
+
+.ia-chat-head button {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ia-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  overflow: auto;
+}
+
+.ia-chat-log p {
+  margin: 0;
+  max-width: 92%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #10213d;
+}
+
+.ia-chat-log .is-bot {
+  background: #f4f8fd;
+}
+
+.ia-chat-log .is-user {
+  align-self: flex-end;
+  background: #1267e5;
+  color: #fff;
+}
+
+.ia-chat-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+
+.ia-chat-starters button,
+.ia-chat-form button {
+  border: 1px solid #dce6f4;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b4da5;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.ia-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+
+.ia-chat-form textarea {
+  flex: 1;
+  resize: none;
+  border: 1px solid #dce6f4;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+  color: #10213d;
+}
+
+.ia-chat-form button {
+  border-radius: 12px;
+  background: #1267e5;
+  color: #fff;
+  font-weight: 700;
+}
+
+.ia-chat-form button:disabled,
+.ia-chat-starters button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

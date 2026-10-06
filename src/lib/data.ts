@@ -68,7 +68,7 @@ export const applications = [
     slug: "cloud-platforms",
     title: "Cloud Platforms",
     category: "Cloud",
-    image: "/images/areas/cloud-platforms.jpg",
+    image: "/images/areas/cloud-providers.png",
     shortDescription:
       "Training on AWS, Microsoft Azure, and Google Cloud, from foundations through architecture.",
   },
@@ -76,7 +76,7 @@ export const applications = [
     slug: "ai",
     title: "Artificial Intelligence",
     category: "AI",
-    image: "/images/landing/ai-and-data.webp",
+    image: "/images/areas/ai.jpg",
     shortDescription:
       "AI systems, machine learning, generative models, and how teams evaluate them.",
   },

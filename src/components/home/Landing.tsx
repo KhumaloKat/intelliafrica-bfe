@@ -49,7 +49,7 @@ const technologies = [
     href: "/platforms",
     title: "Cloud platforms",
     copy: "Courses on how AWS, Microsoft Azure, and Google Cloud accounts and core services are organised.",
-    image: "/images/areas/cloud-platforms.jpg",
+    image: "/images/areas/cloud-providers.png",
   },
   {
     href: "/learning-paths#ai-engineer",
@@ -88,16 +88,13 @@ type LandingProps = { courses: Course[] };
 export function Landing({ courses }: LandingProps) {
   const preview = courses.slice(0, 3);
   const [slide, setSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || paused) return;
     const timer = window.setInterval(() => {
       setSlide((current) => (current + 1) % heroSlides.length);
-    }, 6500);
+    }, 6000);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [slide]);
 
   return (
     <div>
@@ -105,8 +102,6 @@ export function Landing({ courses }: LandingProps) {
         className="ct-hero"
         aria-roledescription="carousel"
         aria-label="Highlights"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
       >
         <div className="ct-hero-viewport">
           <div className="ct-hero-track" style={{ transform: `translateX(-${slide * 100}%)` }}>
@@ -247,8 +242,8 @@ export function Landing({ courses }: LandingProps) {
       <section className="ct-section ct-band" id="corporate">
         <div className="ct-wrap ct-split">
           <div className="ct-pair">
-            <img src="/images/areas/section-security-a.jpg" alt="" />
-            <img src="/images/areas/section-security-b.jpg" alt="" />
+            <img src="/images/areas/corporate-analytics.jpg" alt="" />
+            <img src="/images/areas/corporate-cloud.png" alt="" />
           </div>
           <div>
             <h2>Cloud computing training services for <span>corporates</span></h2>
@@ -285,7 +280,7 @@ export function Landing({ courses }: LandingProps) {
           <div className="ct-tech">
             {technologies.map((item) => (
               <Link className="ct-card" href={item.href} key={item.title}>
-                <img src={item.image} alt="" />
+                <img className={item.image.endsWith(".png") ? "is-diagram" : undefined} src={item.image} alt="" />
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.copy}</p>

@@ -6,29 +6,44 @@ import { groupCoursesByTier } from "@/lib/course-tiers";
 import { CourseGridCard } from "@/components/courses/CourseGridCard";
 import { Reveal } from "@/components/ui/Reveal";
 
+const platformFilters = [
+  { id: "All", label: "All" },
+  { id: "AWS", label: "AWS" },
+  { id: "Google Cloud", label: "Google Cloud" },
+  { id: "Azure", label: "MS Azure" },
+] as const;
+
+type PlatformFilter = (typeof platformFilters)[number]["id"];
+
+function matchesPlatform(course: Course, filter: PlatformFilter) {
+  if (filter === "All") return true;
+  const platform = course.platform.toLowerCase();
+  if (filter === "AWS") return platform.includes("aws") || platform.includes("amazon");
+  if (filter === "Google Cloud") return platform.includes("google");
+  return platform.includes("azure");
+}
+
 type CourseCatalogueProps = {
   courses: Course[];
-  categories: string[];
   initialQuery?: string;
   initialCategory?: string;
 };
 
 export function CourseCatalogue({
   courses,
-  categories,
   initialQuery = "",
   initialCategory = "",
 }: CourseCatalogueProps) {
+  const initialFilter = platformFilters.some((item) => item.id === initialCategory || item.label === initialCategory)
+    ? platformFilters.find((item) => item.id === initialCategory || item.label === initialCategory)!.id
+    : "All";
   const [query, setQuery] = useState(initialQuery);
-  const [category, setCategory] = useState(
-    initialCategory && categories.includes(initialCategory) ? initialCategory : "All Courses",
-  );
+  const [platform, setPlatform] = useState<PlatformFilter>(initialFilter);
 
   const visibleCourses = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return courses.filter((course) => {
-      const categoryMatch = category === "All Courses" || course.category === category;
-      if (!categoryMatch) {
+      if (!matchesPlatform(course, platform)) {
         return false;
       }
       if (!needle) {
@@ -47,7 +62,7 @@ export function CourseCatalogue({
         .toLowerCase();
       return haystack.includes(needle);
     });
-  }, [category, courses, query]);
+  }, [platform, courses, query]);
 
   return (
     <>
@@ -62,16 +77,16 @@ export function CourseCatalogue({
               aria-label="Search courses"
             />
           </label>
-          <div className="filters" role="tablist" aria-label="Filter courses by category">
+          <div className="filters" role="tablist" aria-label="Filter courses by platform">
             <ul>
-              {["All Courses", ...categories].map((item) => (
-                <li key={item}>
+              {platformFilters.map((item) => (
+                <li key={item.id}>
                   <button
                     type="button"
-                    className={category === item ? "active" : undefined}
-                    onClick={() => setCategory(item)}
+                    className={platform === item.id ? "active" : undefined}
+                    onClick={() => setPlatform(item.id)}
                   >
-                    {item}
+                    {item.label}
                   </button>
                 </li>
               ))}
@@ -82,38 +97,23 @@ export function CourseCatalogue({
       <div className="col-lg-12">
         <p className="cloud-result-count">
           {visibleCourses.length}{" "}
-          {visibleCourses.length === 1 ? "course" : "courses"}, numbered in tier order
+          {visibleCourses.length === 1 ? "course" : "courses"}
         </p>
         {visibleCourses.length === 0 ? (
-          <p className="cloud-empty">No courses match that search. Try a platform such as AWS, Azure, or AI.</p>
+          <p className="cloud-empty">No courses match that search. Try All, AWS, Google Cloud, or MS Azure.</p>
         ) : (
-          groupCoursesByTier(visibleCourses).map((group, groupIndex, groups) => {
-            const start =
-              groups
-                .slice(0, groupIndex)
-                .reduce((total, item) => total + item.courses.length, 0) + 1;
-            const end = start + group.courses.length - 1;
-            return (
-              <section className="course-tier-block" key={group.level}>
-                <h3>{group.level}</h3>
-                <p className="course-tier-range">
-                  {start === end ? `Course ${start}` : `Courses ${start}–${end}`}
-                </p>
-                <div className="row grid">
-                  {group.courses.map((course, index) => (
-                    <div className="col-lg-4 templatemo-item-col" key={course.slug}>
-                      <Reveal delay={Math.min(index, 8) * 40}>
-                        <div className="course-numbered">
-                          <span className="course-number">{start + index}</span>
-                          <CourseGridCard course={course} />
-                        </div>
-                      </Reveal>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            );
-          })
+          <div className="row grid">
+            {groupCoursesByTier(visibleCourses).flatMap((group) => group.courses).map((course, index) => (
+              <div className="col-lg-4 templatemo-item-col" key={course.slug}>
+                <Reveal delay={Math.min(index, 8) * 40}>
+                  <div className="course-numbered">
+                    <span className="course-number">{index + 1}</span>
+                    <CourseGridCard course={course} />
+                  </div>
+                </Reveal>
+              </div>
+            ))}
+          </div>
         )}
       </div>
     </>

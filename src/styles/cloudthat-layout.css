@@ -514,6 +514,12 @@
   object-fit: cover;
 }
 
+.ct-card img.is-diagram {
+  height: 220px;
+  object-fit: contain;
+  background: #f4f8fd;
+}
+
 .ct-card div {
   padding: 18px 18px 22px;
 }

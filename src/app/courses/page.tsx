@@ -1,10 +1,7 @@
 import { Footer } from "@/components/layout/Footer";
 import { CourseCatalogue } from "@/components/courses/CourseCatalogue";
 import { site } from "@/lib/data";
-import {
-  getPublishedCourseCategories,
-  getPublishedCourses,
-} from "@/lib/server/courses";
+import { getPublishedCourses } from "@/lib/server/courses";
 
 export const dynamic = "force-dynamic";
 
@@ -19,10 +16,7 @@ export default async function CoursesPage({
   searchParams: Promise<{ q?: string; category?: string }>;
 }) {
   const params = await searchParams;
-  const [courses, categories] = await Promise.all([
-    getPublishedCourses(),
-    getPublishedCourseCategories(),
-  ]);
+  const courses = await getPublishedCourses();
 
   return (
     <>
@@ -33,9 +27,8 @@ export default async function CoursesPage({
               <h6>Cloud and AI training</h6>
               <h2>Courses</h2>
               <p className="page-heading-intro">
-                Every course is numbered and grouped by tier: Foundations, then
-                Intermediate, then Advanced. Duration and fees are added when a
-                cohort is confirmed.
+                Filter the catalogue by All, AWS, Google Cloud, or MS Azure.
+                Duration and fees are added when a cohort is confirmed.
               </p>
             </div>
           </div>
@@ -46,7 +39,6 @@ export default async function CoursesPage({
           <div className="row">
             <CourseCatalogue
               courses={courses}
-              categories={categories}
               initialQuery={params.q ?? ""}
               initialCategory={params.category ?? ""}
             />
