@@ -206,9 +206,8 @@ export function Landing({ courses }: LandingProps) {
 
       <section className="ct-section" id="migration">
         <div className="ct-wrap ct-split">
-          <div className="ct-pair">
+          <div className="ct-solo">
             <img src="/images/areas/section-training-a.jpg" alt="" />
-            <img src="/images/areas/section-training-b.jpg" alt="" />
           </div>
           <div>
             <h2>Cloud computing training for students and professionals</h2>

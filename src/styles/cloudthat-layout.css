@@ -330,6 +330,13 @@
   border-radius: 50%;
 }
 
+.ct-solo img {
+  width: min(100%, 420px);
+  height: 320px;
+  object-fit: cover;
+  border-radius: 28px;
+}
+
 .ct-icons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

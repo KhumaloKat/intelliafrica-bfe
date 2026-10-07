@@ -265,6 +265,15 @@ const levelWord: Record<AwsKind, string> = {
   specialty: "Specialty",
 };
 
+const courseImageOverrides: Record<string, string> = {
+  "aws-ai-practitioner": "/images/cloud/courses/aws-ai-practitioner-npu.jpg",
+  "aws-developer-associate": "/images/cloud/courses/aws-developer-associate-code.jpg",
+};
+
+function imageFor(slug: string) {
+  return courseImageOverrides[slug] ?? `/images/cloud/courses/${slug}.jpg`;
+}
+
 function courseTitle(credential: AwsCredential) {
   const shared = awsCredentials.some((item) => item.title === credential.title && item.slug !== credential.slug);
   return shared ? `AWS ${credential.title} ${levelWord[credential.kind]}` : `AWS ${credential.title}`;
@@ -291,7 +300,7 @@ export function awsCredentialCourses(): Course[] {
       category: "AWS",
       level: levelFor[credential.kind],
       platform: "AWS",
-      image: `/images/cloud/courses/${credential.slug}.jpg`,
+      image: imageFor(credential.slug),
       durationLabel: "",
       shortDescription: primary
         ? `Study route toward AWS ${credential.title}.${extra} ${primary.summary}`

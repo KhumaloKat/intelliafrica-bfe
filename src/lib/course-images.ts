@@ -4,7 +4,7 @@ export const courseImages: Record<string, string> = {
   "cloud-architecture-fundamentals": "/images/cloud/courses/cloud-architecture-fundamentals.jpg",
   "cloud-infrastructure-fundamentals": "/images/cloud/courses/cloud-infrastructure-fundamentals.jpg",
   "aws-cloud-fundamentals": "/images/cloud/courses/aws-cloud-fundamentals.jpg",
-  "aws-cloud-architecture": "/images/cloud/courses/aws-cloud-architecture.jpg",
+  "aws-cloud-architecture": "/images/cloud/courses/aws-cloud-architecture-secure.jpg",
   "aws-solutions-architecture": "/images/cloud/courses/aws-solutions-architecture.jpg",
   "aws-devops": "/images/cloud/courses/aws-devops.jpg",
   "azure-fundamentals": "/images/cloud/courses/azure-fundamentals.jpg",
