@@ -251,6 +251,19 @@ function modulesFor(title: string, topics: string[]): CourseModule[] {
   ];
 }
 
+const courseImageOverrides: Record<string, string> = {
+  "azure-ai-200": "/images/cloud/courses/azure-ai-200-brief.png",
+  "azure-sc-200": "/images/cloud/courses/azure-sc-200-dashboard.jpg",
+  "azure-sc-500": "/images/cloud/courses/azure-sc-500-shield.png",
+  "azure-az-700": "/images/cloud/courses/azure-az-700-room.png",
+  "azure-dp-300": "/images/cloud/courses/azure-dp-300-network.png",
+  "azure-az-305": "/images/cloud/courses/azure-az-305-review.png",
+};
+
+function imageFor(slug: string) {
+  return courseImageOverrides[slug] ?? `/images/cloud/courses/${slug}.jpg`;
+}
+
 export function azureCredentialCourses(): Course[] {
   return azureCredentials.map((credential, index) => {
     const paths = azurePaths.filter((path) => path.flow.some((item) => item.slug === credential.slug));
@@ -265,7 +278,7 @@ export function azureCredentialCourses(): Course[] {
       category: "Microsoft Azure",
       level: levelFor[credential.kind],
       platform: "Azure",
-      image: `/images/cloud/courses/${credential.slug}.jpg`,
+      image: imageFor(credential.slug),
       durationLabel: "",
       shortDescription: primary
         ? `Study route toward ${credential.code} ${credential.title}. ${primary.summary}`

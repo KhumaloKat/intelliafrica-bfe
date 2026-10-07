@@ -234,6 +234,19 @@ function modulesFor(title: string, topics: string[]): CourseModule[] {
   ];
 }
 
+const courseImageOverrides: Record<string, string> = {
+  "gcp-cybersecurity-certificate": "/images/cloud/courses/gcp-cybersecurity-shield.png",
+  "gcp-professional-cloud-architect": "/images/cloud/courses/gcp-cloud-architect-studio.jpg",
+  "gcp-professional-cloud-developer": "/images/cloud/courses/gcp-cloud-developer-room.png",
+  "gcp-professional-machine-learning-engineer": "/images/cloud/courses/gcp-ml-engineer-robot.jpg",
+  "gcp-professional-security-operations-engineer": "/images/cloud/courses/gcp-security-ops-locks.png",
+  "gcp-professional-cloud-network-engineer": "/images/cloud/courses/gcp-network-engineer-desk.jpg",
+};
+
+function imageFor(slug: string) {
+  return courseImageOverrides[slug] ?? `/images/cloud/courses/${slug}.jpg`;
+}
+
 export function googleCredentialCourses(): Course[] {
   return gcpCredentials.map((credential, index) => {
     const paths = gcpPaths.filter((path) => pathMentions(path, credential.slug));
@@ -246,7 +259,7 @@ export function googleCredentialCourses(): Course[] {
       category: "Google Cloud",
       level: levelFor[credential.kind],
       platform: "Google Cloud",
-      image: `/images/cloud/courses/${credential.slug}.jpg`,
+      image: imageFor(credential.slug),
       durationLabel: "",
       shortDescription: primary
         ? `Study route toward ${credential.title}. ${primary.summary}`
