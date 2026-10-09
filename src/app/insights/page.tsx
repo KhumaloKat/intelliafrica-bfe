@@ -7,6 +7,8 @@ const topics = [
   { title: "AWS", href: "/platforms/aws" },
   { title: "Microsoft Azure", href: "/platforms/azure" },
   { title: "Google Cloud", href: "/platforms/google-cloud" },
+  { title: "FinOps courses", href: "/platforms/finops" },
+  { title: "Alibaba Cloud courses", href: "/platforms/alibaba-cloud" },
   { title: "AI", href: "/ai-data" },
   { title: "Cybersecurity", href: "/cybersecurity" },
   { title: "Data", href: "/services/datacloud" },

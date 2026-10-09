@@ -27,7 +27,7 @@ export default async function CoursesPage({
               <h6>Cloud and AI training</h6>
               <h2>Courses</h2>
               <p className="page-heading-intro">
-                Filter the catalogue by All, AWS, Google Cloud, or MS Azure.
+                Filter the catalogue by All, AWS, Google Cloud, MS Azure, FinOps, or Alibaba Cloud.
                 Duration and fees are added when a cohort is confirmed.
               </p>
             </div>

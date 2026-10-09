@@ -11,6 +11,8 @@ import "@/styles/cloudthat-layout.css";
 import "@/styles/google-paths.css";
 import "@/styles/azure-paths.css";
 import "@/styles/aws-paths.css";
+import "@/styles/finops-paths.css";
+import "@/styles/alibaba-paths.css";
 import "@/styles/chat.css";
 
 export const metadata: Metadata = {

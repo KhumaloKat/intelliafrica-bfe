@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Cloud platforms",
-  description: `AWS, Microsoft Azure, and Google Cloud training on ${site.name}.`,
+  description: `AWS, Microsoft Azure, Google Cloud, FinOps, and Alibaba Cloud training on ${site.name}.`,
 };
 
 export default async function PlatformsPage() {
@@ -21,7 +21,7 @@ export default async function PlatformsPage() {
           <div className="row">
             <div className="col-lg-12">
               <h6>Cloud platforms</h6>
-              <h2>Azure, Google Cloud, and AWS</h2>
+              <h2>Azure, Google Cloud, AWS, FinOps, and Alibaba Cloud</h2>
             </div>
           </div>
         </div>

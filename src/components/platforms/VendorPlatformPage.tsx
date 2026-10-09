@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
+import { AliPathList } from "@/components/alibaba/AliPathList";
 import { AwsPathList } from "@/components/aws/AwsPathList";
 import { AzurePathList } from "@/components/azure/AzurePathList";
+import { FinOpsPathList } from "@/components/finops/FinOpsPathList";
 import { GooglePathList } from "@/components/google/GooglePathList";
 import { groupCoursesByTier } from "@/lib/course-tiers";
 import type { Course } from "@/lib/courses";
@@ -38,6 +40,8 @@ export function VendorPlatformPage({ page, courses }: VendorPlatformPageProps) {
       {page.slug === "google-cloud" ? <GooglePathList /> : null}
       {page.slug === "azure" ? <AzurePathList /> : null}
       {page.slug === "aws" ? <AwsPathList /> : null}
+      {page.slug === "finops" ? <FinOpsPathList /> : null}
+      {page.slug === "alibaba-cloud" ? <AliPathList /> : null}
 
       <section className="vp-board" id="sequence">
         <div className="vp-board-inner">

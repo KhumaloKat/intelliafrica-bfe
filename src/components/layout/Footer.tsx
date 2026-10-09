@@ -11,7 +11,7 @@ export function Footer() {
             Cloud transformation, AI, security, and professional training on AWS,
             Microsoft Azure, and Google Cloud. Those names describe the technology.
             They are not a claim of official partnership, and completing a course does
-            not award a vendor certification.
+            not award a vendor certification. The same applies to FinOps and Alibaba Cloud.
           </p>
         </div>
         <div>
@@ -20,7 +20,7 @@ export function Footer() {
           <Link href="/courses">Courses</Link>
           <Link href="/learning-paths">Career path</Link>
           <Link href="/professionals">For professionals</Link>
-          <Link href="/platforms">AWS, Azure, Google Cloud</Link>
+          <Link href="/platforms">AWS, Azure, Google Cloud, FinOps, Alibaba Cloud</Link>
         </div>
         <div>
           <h4>Services</h4>

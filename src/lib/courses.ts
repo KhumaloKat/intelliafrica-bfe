@@ -1,7 +1,9 @@
 import { resolveCourseSlug } from "./course-slug-aliases";
 import { courseImages } from "./course-images";
+import { aliCredentialCourses } from "./alibaba-paths";
 import { awsCredentialCourses } from "./aws-paths";
 import { azureCredentialCourses } from "./azure-paths";
+import { finopsCredentialCourses } from "./finops-paths";
 import { googleCredentialCourses } from "./google-paths";
 
 export type CourseModule = {
@@ -1123,6 +1125,8 @@ export const courses: Course[] = [
   ...googleCredentialCourses(),
   ...azureCredentialCourses(),
   ...awsCredentialCourses(),
+  ...finopsCredentialCourses(),
+  ...aliCredentialCourses(),
 ];
 
 export const legacyDroneCourseSlugs = [

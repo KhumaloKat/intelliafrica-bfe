@@ -23,6 +23,8 @@ const training: Item[] = [
   { label: "AWS courses", href: "/platforms/aws", note: "Amazon Web Services" },
   { label: "Azure courses", href: "/platforms/azure", note: "Microsoft Azure" },
   { label: "Google Cloud courses", href: "/platforms/google-cloud", note: "Google Cloud" },
+  { label: "FinOps courses", href: "/platforms/finops", note: "Cost practice and study targets" },
+  { label: "Alibaba Cloud courses", href: "/platforms/alibaba-cloud", note: "Academy study targets" },
   { label: "Corporate training", href: "/#corporate", note: "Ask about a cohort" },
   { label: "Career path", href: "/learning-paths", note: "Skills in sequence" },
 ];
@@ -32,6 +34,8 @@ const platforms: Item[] = [
   { label: "AWS", href: "/platforms/aws", note: "Amazon Web Services" },
   { label: "Microsoft Azure", href: "/platforms/azure", note: "Azure courses" },
   { label: "Google Cloud", href: "/platforms/google-cloud", note: "Google Cloud courses" },
+  { label: "FinOps", href: "/platforms/finops", note: "Cost practice and study targets" },
+  { label: "Alibaba Cloud", href: "/platforms/alibaba-cloud", note: "Academy study targets" },
 ];
 
 function Menu({

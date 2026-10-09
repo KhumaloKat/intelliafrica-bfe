@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import type { Course } from "@/lib/data";
+import { AliCoursePaths } from "@/components/alibaba/AliCoursePaths";
 import { AwsCoursePaths } from "@/components/aws/AwsCoursePaths";
 import { AzureCoursePaths } from "@/components/azure/AzureCoursePaths";
+import { FinOpsCoursePaths } from "@/components/finops/FinOpsCoursePaths";
 import { GoogleCoursePaths } from "@/components/google/GoogleCoursePaths";
 import { CourseHero } from "@/components/courses/CourseHero";
 import { CourseOverview } from "@/components/courses/CourseOverview";
@@ -37,6 +39,8 @@ export function CourseDetail({
               <GoogleCoursePaths slug={course.slug} />
               <AzureCoursePaths slug={course.slug} />
               <AwsCoursePaths slug={course.slug} />
+              <FinOpsCoursePaths slug={course.slug} />
+              <AliCoursePaths slug={course.slug} />
               <LearningOutcomes course={course} />
               <CourseCurriculum course={course} />
               {learningPaths.length > 0 ? (

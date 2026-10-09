@@ -45,7 +45,7 @@ export default function AcademyPage() {
 
       <section className="ct-section" id="platforms">
         <div className="ct-wrap">
-          <h2>Three platforms, taught as IntelliAfrica courses</h2>
+          <h2>Platforms taught as IntelliAfrica courses</h2>
           <div className="ct-features">
             <article>
               <h3><Link href="/platforms/aws">Amazon Web Services</Link></h3>
@@ -66,6 +66,20 @@ export default function AcademyPage() {
               <p>
                 Published courses cover fundamentals, infrastructure, and data and AI.
                 They are separate from Google&apos;s own career certificates and professional exams.
+              </p>
+            </article>
+            <article>
+              <h3><Link href="/platforms/finops">FinOps</Link></h3>
+              <p>
+                Published courses cover the cost practice and the Foundation study targets, including Practitioner, Engineer, Containers, FOCUS Analyst, AI Value, Technology Value, and Professional.
+                Completing a course does not award a FinOps certification.
+              </p>
+            </article>
+            <article>
+              <h3><Link href="/platforms/alibaba-cloud">Alibaba Cloud</Link></h3>
+              <p>
+                Published courses follow the Academy chart: practitioner, associate, professional, and expert study targets across computing, security, operations, generative AI, cloud native, and data.
+                Completing a course does not award an Alibaba Cloud certification.
               </p>
             </article>
           </div>

@@ -185,6 +185,24 @@ export const platforms = [
     topics: ["Fundamentals", "Infrastructure", "Data", "AI"],
     href: "/platforms/google-cloud",
   },
+  {
+    id: "finops",
+    name: "FinOps",
+    title: "FinOps",
+    summary:
+      "Training on the FinOps practice and the Foundation study targets for cost, engineering, data, and AI value.",
+    topics: ["Practitioner", "Engineer", "FOCUS", "AI value"],
+    href: "/platforms/finops",
+  },
+  {
+    id: "alibaba-cloud",
+    name: "Alibaba Cloud",
+    title: "Alibaba Cloud",
+    summary:
+      "Training on the Alibaba Cloud Academy study targets for computing, security, operations, generative AI, cloud native, and data.",
+    topics: ["Practitioner", "Associate", "Professional", "Expert"],
+    href: "/platforms/alibaba-cloud",
+  },
 ] as const;
 
 export const topicGroups = {

@@ -19,7 +19,7 @@ const heroSlides = [
     title: "Cloud computing training for ",
     accent: "students and professionals",
     rest: "",
-    copy: "The catalogue runs from foundations through advanced topics. A career path shows the skills in order. Completing a course does not award an AWS, Microsoft, or Google certification.",
+    copy: "The catalogue runs from foundations through advanced topics. A career path shows the skills in order. Completing a course does not award an AWS, Microsoft, Google, FinOps, or Alibaba Cloud certification.",
     image: "/images/areas/hero-professionals.jpg",
     primary: { href: "/learning-paths", label: "See career path" },
     secondary: { href: "/courses", label: "Browse courses" },
@@ -48,7 +48,7 @@ const technologies = [
   {
     href: "/platforms",
     title: "Cloud platforms",
-    copy: "Courses on how AWS, Microsoft Azure, and Google Cloud accounts and core services are organised.",
+    copy: "Courses on how AWS, Microsoft Azure, Google Cloud, and Alibaba Cloud accounts and core services are organised.",
     image: "/images/areas/cloud-providers.png",
   },
   {
@@ -223,7 +223,7 @@ export function Landing({ courses }: LandingProps) {
           <article>
             <i className="fa fa-laptop" aria-hidden="true" />
             <h3>Current cloud topics</h3>
-            <p>AWS, Microsoft Azure, Google Cloud, AI, data, DevOps, security, and FinOps.</p>
+            <p>AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, AI, data, DevOps, security, and FinOps.</p>
           </article>
           <article>
             <i className="fa fa-calendar" aria-hidden="true" />
@@ -262,8 +262,8 @@ export function Landing({ courses }: LandingProps) {
           </article>
           <article>
             <i className="fa fa-cloud" aria-hidden="true" />
-            <h3>Three platforms</h3>
-            <p>AWS, Microsoft Azure, and Google Cloud courses can be combined in one cohort.</p>
+            <h3>The platforms</h3>
+            <p>AWS, Microsoft Azure, Google Cloud, FinOps, and Alibaba Cloud courses can be combined in one cohort.</p>
           </article>
           <article>
             <i className="fa fa-envelope" aria-hidden="true" />
@@ -303,7 +303,7 @@ export function Landing({ courses }: LandingProps) {
               Published courses
             </div>
             <div>
-              <strong>3</strong>
+              <strong>5</strong>
               Cloud platforms
             </div>
             <div>

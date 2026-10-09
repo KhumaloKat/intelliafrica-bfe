@@ -11,6 +11,8 @@ const platformFilters = [
   { id: "AWS", label: "AWS" },
   { id: "Google Cloud", label: "Google Cloud" },
   { id: "Azure", label: "MS Azure" },
+  { id: "FinOps", label: "FinOps" },
+  { id: "Alibaba Cloud", label: "Alibaba Cloud" },
 ] as const;
 
 type PlatformFilter = (typeof platformFilters)[number]["id"];
@@ -20,7 +22,9 @@ function matchesPlatform(course: Course, filter: PlatformFilter) {
   const platform = course.platform.toLowerCase();
   if (filter === "AWS") return platform.includes("aws") || platform.includes("amazon");
   if (filter === "Google Cloud") return platform.includes("google");
-  return platform.includes("azure");
+  if (filter === "Azure") return platform.includes("azure");
+  if (filter === "FinOps") return platform.includes("finops");
+  return platform.includes("alibaba");
 }
 
 type CourseCatalogueProps = {

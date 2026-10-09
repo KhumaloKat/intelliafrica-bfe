@@ -115,6 +115,7 @@
 .gc-tone-orange .gc-card-head { background: linear-gradient(90deg, #e67e22, #f5b041); }
 .gc-tone-violet .gc-card-head { background: linear-gradient(90deg, #5b4bdb, #8e7cff); }
 .gc-tone-teal .gc-card-head { background: linear-gradient(90deg, #0e7490, #2dd4bf); }
+.gc-tone-navy .gc-card-head { background: linear-gradient(90deg, #10213d, #1e4b8a); }
 .gc-tone-pink .gc-card-head { background: linear-gradient(90deg, #db2777, #fb7185); }
 
 .gc-card-body {

@@ -151,6 +151,13 @@ export const learningPaths: LearningPathDefinition[] = [
       "finops-fundamentals",
       "cloud-cost-management",
       "cloud-cost-optimization",
+      "finops-certified-practitioner",
+      "finops-certified-engineer",
+      "finops-for-containers",
+      "finops-focus-analyst",
+      "finops-certified-ai-value",
+      "finops-certified-technology-value",
+      "finops-certified-professional",
     ],
   },
   {
@@ -191,6 +198,21 @@ export const learningPaths: LearningPathDefinition[] = [
       "azure-ai-200",
       "aws-generative-ai-developer",
       "gcp-professional-machine-learning-engineer",
+    ],
+  },
+  {
+    slug: "alibaba-cloud-engineer",
+    title: "Alibaba Cloud Engineer",
+    summary:
+      "Follow the Alibaba Cloud Academy computing track from Cloud Engineer through Cloud Architect to Solutions Architect, with the security and operations study targets beside it.",
+    skills: ["Cloud services", "Architecture", "Security", "Operations"],
+    progression: ["Associate", "Professional", "Expert"],
+    courseSlugs: [
+      "alibaba-cloud-engineer",
+      "alibaba-cloud-architect",
+      "alibaba-solutions-architect",
+      "alibaba-cloud-security-engineer",
+      "alibaba-sysops-admin",
     ],
   },
 ];
