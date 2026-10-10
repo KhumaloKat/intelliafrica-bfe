@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+guide
+.postgres
+build-log.txt
+scripts/probe-login.mjs
+scripts/probe-db-host.mjs
+scripts/fix-live-db.mjs
+login.html
+headers.txt

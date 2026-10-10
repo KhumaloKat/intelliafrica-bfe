@@ -17,10 +17,33 @@ export type AuthFormState = {
 const GENERIC_LOGIN_ERROR = "Invalid email or password.";
 const GENERIC_REGISTER_ERROR = "Could not create the account. Please try again.";
 
+function isNavigationError(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "digest" in error &&
+    typeof error.digest === "string" &&
+    (error.digest.startsWith("NEXT_REDIRECT") ||
+      error.digest.startsWith("NEXT_HTTP_ERROR_FALLBACK"))
+  );
+}
+
 export async function loginAction(
   _prev: AuthFormState,
   formData: FormData,
 ): Promise<AuthFormState> {
+  try {
+    return await signInWithPassword(formData);
+  } catch (error) {
+    if (isNavigationError(error)) {
+      throw error;
+    }
+    console.error(error);
+    return { error: GENERIC_LOGIN_ERROR };
+  }
+}
+
+export async function signInWithPassword(formData: FormData): Promise<AuthFormState> {
   const parsed = loginSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),

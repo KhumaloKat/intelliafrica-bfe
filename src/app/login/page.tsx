@@ -15,10 +15,10 @@ export const metadata = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ callbackUrl?: string }>;
+  searchParams: Promise<{ callbackUrl?: string; error?: string }>;
 }) {
   const session = await auth();
-  const { callbackUrl } = await searchParams;
+  const { callbackUrl, error } = await searchParams;
   const safeCallback = getSafeCallbackUrl(callbackUrl, "");
 
   if (session?.user?.role) {
@@ -41,7 +41,10 @@ export default async function LoginPage({
         <div className="container">
           <div className="row">
             <div className="col-lg-8 offset-lg-2 align-self-center">
-              <LoginForm callbackUrl={safeCallback || undefined} />
+              <LoginForm
+                callbackUrl={safeCallback || undefined}
+                error={error ? "Invalid email or password." : undefined}
+              />
             </div>
           </div>
         </div>
