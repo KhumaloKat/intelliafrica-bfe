@@ -36,6 +36,21 @@ export type AwsStep = {
   note?: string;
 };
 
+export type AwsGroup = {
+  group: AwsStep[];
+  stack?: boolean;
+};
+
+export type AwsNode = AwsStep | AwsGroup;
+
+export function isAwsGroup(node: AwsNode): node is AwsGroup {
+  return "group" in node;
+}
+
+export function awsNodes(flow: AwsNode[]) {
+  return flow.flatMap((node) => (isAwsGroup(node) ? node.group : [node]));
+}
+
 export type AwsPath = {
   id: string;
   number: number;
@@ -45,207 +60,352 @@ export type AwsPath = {
   summary: string;
   roles: string[];
   topics: string[];
-  flow: AwsStep[];
+  flow: AwsNode[];
 };
 
 const step = (slug: string, extra?: Partial<AwsStep>): AwsStep => ({ slug, ...extra });
+const side = (group: AwsStep[], stack = false): AwsGroup => ({ group, stack });
+
+const optionalIt = "Optional for IT or cloud professionals";
+const recommendAi = "Recommended to leverage AI";
+const recommendSecure = "Recommended to secure AI/ML systems";
+const optionalAiml = "Optional for AI/ML professionals";
+const recommendAiml = "Recommended for AI/ML projects";
+const dive = "Dive Deep";
+
+const cp = () => step("aws-cloud-practitioner", { optional: true, note: optionalIt });
+const ai = (note = recommendAi) => step("aws-ai-practitioner", { note });
 
 export const awsPaths: AwsPath[] = [
   {
-    id: "foundations",
+    id: "line-of-business",
     number: 1,
-    title: "Cloud Foundations and Business",
+    title: "Line-of-Business Roles",
     tone: "violet",
-    bestFor: "Everyone new to cloud, plus business leaders, product managers, and consultants.",
-    summary: "Build cloud fluency, understand AI opportunities, and drive business value.",
-    roles: ["Business leader", "Product manager", "Project manager", "Consultant", "Analyst"],
-    topics: ["Cloud fluency", "AI opportunities", "Business value"],
+    bestFor: "Sales, marketing, and other business roles that use AI and cloud in decisions.",
+    summary: "Leverage AI and cloud technologies to inform decisions, solve business problems, and drive outcomes.",
+    roles: ["Line-of-business lead", "Sales", "Marketing"],
+    topics: ["AI strategy", "Business decisions", "Cloud outcomes"],
     flow: [
-      step("aws-cloud-practitioner"),
-      step("aws-ai-practitioner"),
-      step("aws-ai-business-strategist"),
+      step("aws-ai-business-strategist", {
+        optional: true,
+        note: "Optional for any technical role adding business strategy",
+      }),
     ],
   },
   {
-    id: "architecture",
+    id: "solutions-architect",
     number: 2,
-    title: "Architecture",
+    title: "Solutions Architect",
     tone: "blue",
-    bestFor: "Solution architects and cloud design professionals.",
-    summary: "Design scalable, resilient, secure, and cost-effective cloud solutions.",
-    roles: ["Solutions architect", "Cloud architect", "Enterprise architect", "Technical consultant"],
-    topics: ["Scalable design", "Resilience", "Security", "Cost"],
+    bestFor: "People who design, develop, and manage cloud infrastructure and assets.",
+    summary: "Work with DevOps to migrate applications to the cloud. Security is a Dive Deep step beside the main sequence.",
+    roles: ["Solutions architect"],
+    topics: ["Cloud infrastructure", "Migration", "Security"],
     flow: [
-      step("aws-cloud-practitioner"),
+      cp(),
+      ai(),
       step("aws-solutions-architect-associate"),
       step("aws-solutions-architect-professional"),
-      step("aws-security-specialty", { optional: true }),
+      side([step("aws-security-specialty", { note: dive })]),
     ],
   },
   {
-    id: "operations",
+    id: "application-architect",
     number: 3,
-    title: "Cloud Operations",
-    tone: "green",
-    bestFor: "Operations, infrastructure, and reliability engineers.",
-    summary: "Operate, monitor, and manage AWS environments at scale.",
-    roles: ["Cloud operations engineer", "SRE", "Systems engineer", "IT operations manager"],
-    topics: ["Operations", "Monitoring", "Scale"],
+    title: "Application Architect",
+    tone: "blue",
+    bestFor: "People designing application architecture across interface, middleware, and infrastructure.",
+    summary: "Aim for enterprise-wide systems that stay scalable, reliable, and manageable.",
+    roles: ["Application architect"],
+    topics: ["User interface", "Middleware", "Infrastructure", "Reliability"],
     flow: [
-      step("aws-cloud-practitioner"),
-      step("aws-cloudops-engineer"),
+      cp(),
+      ai(),
+      step("aws-solutions-architect-associate"),
+      step("aws-developer-associate"),
       step("aws-devops-engineer-professional"),
-      step("aws-security-specialty", { optional: true }),
+      side(
+        [
+          step("aws-solutions-architect-professional", { note: dive }),
+          step("aws-generative-ai-developer", { note: dive }),
+        ],
+        true,
+      ),
     ],
   },
   {
-    id: "devops",
+    id: "cloud-data-engineer",
     number: 4,
-    title: "DevOps and Platform Engineering",
-    tone: "pink",
-    bestFor: "Engineers building and operating scalable platforms.",
-    summary: "Implement CI/CD, automation, infrastructure as code, and reliable platforms.",
-    roles: ["DevOps engineer", "Platform engineer", "Release manager", "Site reliability engineer"],
-    topics: ["CI/CD", "Automation", "Infrastructure as code", "Reliability"],
-    flow: [
-      step("aws-cloud-practitioner"),
-      step("aws-developer-associate"),
-      step("aws-cloudops-engineer"),
-      step("aws-devops-engineer-professional"),
-    ],
-  },
-  {
-    id: "development",
-    number: 5,
-    title: "Software and Application Development",
-    tone: "orange",
-    bestFor: "Software developers and application builders.",
-    summary: "Build, deploy, and maintain modern cloud applications and AI-assisted solutions.",
-    roles: ["Software developer", "Application developer", "Backend engineer", "Full stack developer"],
-    topics: ["Cloud applications", "Deployment", "AI-assisted solutions"],
-    flow: [
-      step("aws-cloud-practitioner"),
-      step("aws-developer-associate"),
-      step("aws-devops-engineer-professional"),
-    ],
-  },
-  {
-    id: "data",
-    number: 6,
-    title: "Data Engineering and Analytics",
+    title: "Cloud Data Engineer",
     tone: "teal",
-    bestFor: "Data engineers, analysts, and data-driven roles.",
-    summary: "Build data pipelines, analytics solutions, and data-driven applications.",
-    roles: ["Data engineer", "Data analyst", "BI engineer", "Data platform engineer"],
-    topics: ["Data pipelines", "Analytics", "Data-driven applications"],
+    bestFor: "People who automate collection and processing of structured and semi-structured data.",
+    summary: "Monitor data pipeline performance. Machine learning and security sit beside the main sequence.",
+    roles: ["Cloud data engineer"],
+    topics: ["Data collection", "Pipelines", "Machine learning", "Security"],
     flow: [
-      step("aws-cloud-practitioner"),
+      cp(),
       step("aws-solutions-architect-associate"),
       step("aws-data-engineer-associate"),
-      step("aws-machine-learning-engineer", { optional: true }),
+      side([
+        step("aws-machine-learning-engineer", { note: recommendAiml }),
+        step("aws-security-specialty", { note: dive }),
+      ]),
     ],
   },
   {
-    id: "ai",
-    number: 7,
-    title: "AI and Machine Learning",
-    tone: "violet",
-    bestFor: "ML engineers, data scientists, and AI builders.",
-    summary: "Build, train, and deploy machine learning models and generative AI solutions.",
-    roles: ["ML engineer", "Data scientist", "AI engineer", "Applied scientist"],
-    topics: ["Machine learning models", "Training and deployment", "Generative AI"],
+    id: "software-development",
+    number: 5,
+    title: "Software Development Engineer",
+    tone: "orange",
+    bestFor: "People who develop, construct, and maintain software across platforms and devices.",
+    summary: "Move from application development into DevOps, then generative AI as the Dive Deep step.",
+    roles: ["Software development engineer"],
+    topics: ["Application development", "DevOps", "Generative AI"],
     flow: [
-      step("aws-ai-practitioner"),
-      step("aws-solutions-architect-associate"),
-      step("aws-machine-learning-engineer"),
-      step("aws-generative-ai-developer"),
-    ],
-  },
-  {
-    id: "generative",
-    number: 8,
-    title: "Generative and Agentic AI",
-    tone: "gold",
-    bestFor: "Builders of generative AI and agentic solutions.",
-    summary: "Work with foundation models, Amazon Bedrock, RAG, agents, and responsible AI.",
-    roles: ["Generative AI developer", "AI solutions architect", "LLM engineer", "Prompt engineer", "AI product builder"],
-    topics: ["Foundation models", "Amazon Bedrock", "RAG", "Agents", "Responsible AI"],
-    flow: [
-      step("aws-ai-practitioner"),
+      cp(),
+      ai(),
       step("aws-developer-associate"),
-      step("aws-machine-learning-engineer"),
-      step("aws-generative-ai-developer"),
+      step("aws-devops-engineer-professional"),
+      step("aws-generative-ai-developer", { note: dive }),
     ],
   },
   {
-    id: "security",
-    number: 9,
-    title: "Cybersecurity",
-    tone: "red",
-    bestFor: "Security engineers, architects, and risk professionals.",
-    summary: "Design and implement security controls to protect AWS workloads.",
-    roles: ["Security engineer", "Security architect", "Cloud security analyst", "Risk and compliance"],
-    topics: ["Security controls", "Workload protection"],
+    id: "cloud-administrator",
+    number: 6,
+    title: "Cloud Administrator",
+    tone: "green",
+    bestFor: "People who install, upgrade, and maintain computer components and software.",
+    summary: "Integrate automation processes. DevOps Engineer is the Dive Deep step.",
+    roles: ["Cloud administrator"],
+    topics: ["Operations", "Software maintenance", "Automation"],
     flow: [
-      step("aws-cloud-practitioner"),
-      step("aws-solutions-architect-associate"),
+      cp(),
+      step("aws-cloudops-engineer"),
+      step("aws-devops-engineer-professional", { note: dive }),
+    ],
+  },
+  {
+    id: "cloud-engineer",
+    number: 7,
+    title: "Cloud Engineer",
+    tone: "green",
+    bestFor: "People who implement and operate an organisation's networked computing infrastructure.",
+    summary: "Implement security systems to maintain data safety. DevOps and networking are the Dive Deep steps.",
+    roles: ["Cloud engineer"],
+    topics: ["Infrastructure", "Security", "Networking"],
+    flow: [
+      cp(),
       step("aws-cloudops-engineer"),
       step("aws-security-specialty"),
+      side([
+        step("aws-devops-engineer-professional", { note: dive }),
+        step("aws-advanced-networking", { note: dive }),
+      ]),
     ],
   },
   {
-    id: "networking",
-    number: 10,
-    title: "Networking",
-    tone: "blue",
-    bestFor: "Network and infrastructure professionals.",
-    summary: "Design and manage complex networking solutions, including hybrid, multi-region, and edge.",
-    roles: ["Network engineer", "Solutions architect", "Network specialist"],
-    topics: ["Hybrid networking", "Multi-region", "Edge"],
+    id: "test-engineer",
+    number: 8,
+    title: "Test Engineer",
+    tone: "pink",
+    bestFor: "People who embed testing and quality practices from design through release.",
+    summary: "Carry quality through the product life cycle, from development into DevOps.",
+    roles: ["Test engineer"],
+    topics: ["Testing", "Quality", "Release"],
+    flow: [cp(), step("aws-developer-associate"), step("aws-devops-engineer-professional")],
+  },
+  {
+    id: "cloud-devops",
+    number: 9,
+    title: "Cloud DevOps Engineer",
+    tone: "pink",
+    bestFor: "People who design, deploy, and operate large-scale hybrid cloud environments.",
+    summary: "Advocate for end-to-end automated CI/CD pipelines. CloudOps is optional, and machine learning is for AI/ML work.",
+    roles: ["Cloud DevOps engineer"],
+    topics: ["CI/CD", "Hybrid cloud", "Automation"],
     flow: [
-      step("aws-cloud-practitioner"),
+      cp(),
+      step("aws-developer-associate"),
+      side([
+        step("aws-cloudops-engineer", { optional: true, note: "Optional" }),
+        step("aws-machine-learning-engineer", { note: recommendAiml }),
+        step("aws-devops-engineer-professional", { note: dive }),
+      ]),
+    ],
+  },
+  {
+    id: "devsecops",
+    number: 10,
+    title: "DevSecOps Engineer",
+    tone: "pink",
+    bestFor: "People accelerating cloud adoption while keeping delivery rapid and stable.",
+    summary: "Use CI/CD principles, methodologies, and technologies. Security is the Dive Deep step.",
+    roles: ["DevSecOps engineer"],
+    topics: ["CI/CD", "Security", "Delivery"],
+    flow: [
+      cp(),
+      step("aws-developer-associate"),
+      step("aws-machine-learning-engineer", { note: recommendAiml }),
+      step("aws-devops-engineer-professional"),
+      step("aws-security-specialty", { note: dive }),
+    ],
+  },
+  {
+    id: "cloud-security-engineer",
+    number: 11,
+    title: "Cloud Security Engineer",
+    tone: "red",
+    bestFor: "People who design security architecture and detailed cyber security designs.",
+    summary: "Develop, execute, and track security measures that protect information, including AI/ML systems.",
+    roles: ["Cloud security engineer"],
+    topics: ["Security architecture", "Controls", "AI/ML systems"],
+    flow: [
+      cp(),
+      ai(recommendSecure),
+      step("aws-cloudops-engineer"),
+      step("aws-security-specialty"),
+      side([
+        step("aws-devops-engineer-professional", { note: dive }),
+        step("aws-advanced-networking", { note: dive }),
+      ]),
+    ],
+  },
+  {
+    id: "cloud-security-architect",
+    number: 12,
+    title: "Cloud Security Architect",
+    tone: "red",
+    bestFor: "People who design enterprise cloud solutions and apply governance.",
+    summary: "Identify, communicate, and minimize business and technical risks. Solutions Architect Professional is the Dive Deep step.",
+    roles: ["Cloud security architect"],
+    topics: ["Governance", "Risk", "Enterprise security"],
+    flow: [
+      cp(),
+      ai(recommendSecure),
+      step("aws-solutions-architect-associate"),
+      step("aws-security-specialty"),
+      side([step("aws-solutions-architect-professional", { note: dive })]),
+    ],
+  },
+  {
+    id: "network-engineer",
+    number: 13,
+    title: "Network Engineer",
+    tone: "navy",
+    bestFor: "People who design and implement computer and information networks.",
+    summary: "Cover local networks, wide area networks, intranets, and extranets. Security is the Dive Deep step.",
+    roles: ["Network engineer"],
+    topics: ["LAN", "WAN", "Intranets", "Extranets"],
+    flow: [
+      cp(),
       step("aws-solutions-architect-associate"),
       step("aws-advanced-networking"),
+      side([step("aws-security-specialty", { note: dive })]),
     ],
   },
   {
-    id: "specialties",
-    number: 11,
-    title: "AI, ML, and Applied Specialties",
-    tone: "green",
-    bestFor: "Additional specializations to consider.",
-    summary: "Deepen expertise in a specific domain after a role credential.",
-    roles: ["Domain specialist", "Solutions architect", "Technical lead"],
-    topics: ["Data analytics", "Machine learning", "Database", "SAP on AWS", "Advanced security"],
+    id: "prompt-engineer",
+    number: 14,
+    title: "Prompt Engineer",
+    tone: "gold",
+    bestFor: "People who design, test, and refine text prompts for AI language models.",
+    summary: "Optimise how AI language models perform. Generative AI Developer is the Dive Deep step.",
+    roles: ["Prompt engineer"],
+    topics: ["Prompts", "Language models", "Generative AI"],
     flow: [
-      step("aws-data-analytics-specialty"),
-      step("aws-machine-learning-specialty"),
-      step("aws-database-specialty"),
-      step("aws-sap-on-aws"),
-      step("aws-advanced-security"),
+      cp(),
+      step("aws-ai-practitioner"),
+      step("aws-machine-learning-engineer"),
+      step("aws-generative-ai-developer", { note: dive }),
+    ],
+  },
+  {
+    id: "machine-learning",
+    number: 15,
+    title: "Machine Learning Engineer",
+    tone: "gold",
+    bestFor: "People who research, build, and design AI systems that automate predictive models.",
+    summary: "Design machine learning systems, models, and schemes. Generative AI Developer is the Dive Deep step.",
+    roles: ["Machine learning engineer"],
+    topics: ["Predictive models", "Machine learning systems", "Generative AI"],
+    flow: [
+      cp(),
+      step("aws-ai-practitioner", { optional: true, note: optionalAiml }),
+      step("aws-solutions-architect-associate"),
+      step("aws-data-engineer-associate"),
+      step("aws-machine-learning-engineer"),
+      step("aws-generative-ai-developer", { note: dive }),
+    ],
+  },
+  {
+    id: "mlops",
+    number: 16,
+    title: "Machine Learning Ops Engineer",
+    tone: "gold",
+    bestFor: "People who build and maintain AI and ML platforms and infrastructure.",
+    summary: "Design, implement, and operationally support model activity and deployment infrastructure.",
+    roles: ["Machine learning ops engineer"],
+    topics: ["ML platforms", "Model deployment", "Operations"],
+    flow: [
+      cp(),
+      step("aws-ai-practitioner", { optional: true, note: optionalAiml }),
+      step("aws-solutions-architect-associate"),
+      step("aws-machine-learning-engineer"),
+      side([
+        step("aws-data-engineer-associate"),
+        step("aws-devops-engineer-professional"),
+      ]),
+    ],
+  },
+  {
+    id: "data-scientist",
+    number: 17,
+    title: "Data Scientist",
+    tone: "gold",
+    bestFor: "People who develop and implement AI/ML models to solve business problems.",
+    summary: "Train and fine-tune models, then evaluate their performance. Generative AI Developer is the Dive Deep step.",
+    roles: ["Data scientist"],
+    topics: ["AI/ML models", "Fine-tuning", "Evaluation"],
+    flow: [
+      cp(),
+      step("aws-ai-practitioner", { optional: true, note: optionalAiml }),
+      step("aws-solutions-architect-associate"),
+      step("aws-machine-learning-engineer"),
+      step("aws-generative-ai-developer", { note: dive }),
     ],
   },
 ];
 
 export const awsChooser = [
-  { question: "New to cloud?", answer: "Cloud Practitioner", pathId: "foundations" },
-  { question: "Designing solutions?", answer: "Solutions Architect", pathId: "architecture" },
-  { question: "Operating environments?", answer: "CloudOps Engineer", pathId: "operations" },
-  { question: "Platforms or DevOps?", answer: "DevOps Engineer", pathId: "devops" },
-  { question: "Building applications?", answer: "Developer, DVA-C03", pathId: "development" },
-  { question: "Data and analytics?", answer: "Data Engineer", pathId: "data" },
-  { question: "Machine learning?", answer: "Machine Learning Engineer, MLA-C02", pathId: "ai" },
-  { question: "Generative or agentic AI?", answer: "Generative AI Developer", pathId: "generative" },
-  { question: "Security?", answer: "Security Specialty", pathId: "security" },
-  { question: "Networking?", answer: "Advanced Networking", pathId: "networking" },
-  { question: "A domain specialty?", answer: "Data, ML, database, SAP, or security", pathId: "specialties" },
+  { question: "In a business role?", answer: "AI Business Strategist", pathId: "line-of-business" },
+  { question: "Designing infrastructure?", answer: "Solutions Architect", pathId: "solutions-architect" },
+  { question: "Designing applications?", answer: "Application Architect", pathId: "application-architect" },
+  { question: "Data pipelines?", answer: "Cloud Data Engineer", pathId: "cloud-data-engineer" },
+  { question: "Building software?", answer: "Software Development Engineer", pathId: "software-development" },
+  { question: "Running systems?", answer: "Cloud Administrator", pathId: "cloud-administrator" },
+  { question: "Operating infrastructure?", answer: "Cloud Engineer", pathId: "cloud-engineer" },
+  { question: "Testing software?", answer: "Test Engineer", pathId: "test-engineer" },
+  { question: "CI/CD pipelines?", answer: "Cloud DevOps Engineer", pathId: "cloud-devops" },
+  { question: "Security in delivery?", answer: "DevSecOps Engineer", pathId: "devsecops" },
+  { question: "Security engineering?", answer: "Cloud Security Engineer", pathId: "cloud-security-engineer" },
+  { question: "Security architecture?", answer: "Cloud Security Architect", pathId: "cloud-security-architect" },
+  { question: "Networks?", answer: "Network Engineer", pathId: "network-engineer" },
+  { question: "Prompts and models?", answer: "Prompt Engineer", pathId: "prompt-engineer" },
+  { question: "Machine learning?", answer: "Machine Learning Engineer", pathId: "machine-learning" },
+  { question: "ML platforms?", answer: "Machine Learning Ops Engineer", pathId: "mlops" },
+  { question: "Data science?", answer: "Data Scientist", pathId: "data-scientist" },
 ];
 
 export const awsUpdates = [
+  "These role paths are recommended. They are not a required sequence.",
+  "Cloud Practitioner is optional for candidates with an IT or STEM background.",
+  "AI Practitioner is recommended for people who want to use AI at work.",
+  "AI Business Strategist is optional for any role that wants AI strategy next to technical skills.",
   "CloudOps Engineer Associate is the current name. It was formerly SysOps Administrator.",
-  "Machine Learning Engineer Associate (MLA-C02) beta opened on 29 September 2026. General availability is 14 January 2027.",
   "Developer Associate (DVA-C03) registration opens on 27 October 2026. General availability is 1 December 2026.",
-  "Advanced Networking Specialty retires on 31 December 2026. No replacement is shown, so the networking path still names it.",
+  "Machine Learning Engineer Associate (MLA-C02) beta opened on 29 September 2026. General availability is 14 January 2027.",
+  "Advanced Networking Specialty retires on 31 December 2026. The chart still shows it, and no replacement is listed.",
 ];
 
 export const awsDisclaimer =
@@ -290,8 +450,8 @@ function modulesFor(title: string, topics: string[]): CourseModule[] {
 
 export function awsCredentialCourses(): Course[] {
   return awsCredentials.map((credential, index) => {
-    const paths = awsPaths.filter((path) => path.flow.some((item) => item.slug === credential.slug));
-    const primary = paths.find((path) => path.flow.at(-1)?.slug === credential.slug) ?? paths[0];
+    const paths = awsPaths.filter((path) => awsNodes(path.flow).some((item) => item.slug === credential.slug));
+    const primary = paths.find((path) => awsNodes(path.flow).at(-1)?.slug === credential.slug) ?? paths[0];
     const topics = primary?.topics ?? [];
     const extra = credential.note ? ` ${credential.note}.` : "";
     return {
@@ -328,11 +488,11 @@ export function awsCredentialBySlug(slug: string) {
 
 export function awsPathsForCourse(slug: string) {
   const extra: Record<string, string[]> = {
-    "aws-cloud-fundamentals": ["foundations"],
-    "aws-cloud-architecture": ["architecture"],
-    "aws-solutions-architecture": ["architecture"],
-    "aws-devops": ["devops", "development"],
+    "aws-cloud-fundamentals": ["line-of-business", "software-development"],
+    "aws-cloud-architecture": ["solutions-architect"],
+    "aws-solutions-architecture": ["solutions-architect"],
+    "aws-devops": ["cloud-devops", "software-development"],
   };
   const ids = new Set(extra[slug] ?? []);
-  return awsPaths.filter((path) => ids.has(path.id) || path.flow.some((item) => item.slug === slug));
+  return awsPaths.filter((path) => ids.has(path.id) || awsNodes(path.flow).some((item) => item.slug === slug));
 }

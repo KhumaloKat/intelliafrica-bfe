@@ -726,6 +726,7 @@
 }
 
 @media (max-width: 991px) {
+  .ct-hero .ct-orbits { display: none; }
   .ct-burger { display: inline-flex; }
   .ct-menu {
     display: none;

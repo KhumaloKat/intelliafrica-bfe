@@ -10,7 +10,7 @@ export function AwsPathList() {
         <h2>Choose a path, then open the course</h2>
         <p>
           Each hexagon is a study target. The colour marks foundational, associate, professional, or specialty.
-          IntelliAfrica teaches the topic. It does not issue the AWS credential.
+          A bar beside the row is a Dive Deep choice. IntelliAfrica teaches the topic. It does not issue the AWS credential.
         </p>
       </div>
       <div className="gc-legend">

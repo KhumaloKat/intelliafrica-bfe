@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { AwsHex } from "@/components/aws/AwsHex";
-import { awsCredentialBySlug, awsDisclaimer, type AwsPath, type AwsStep } from "@/lib/aws-paths";
+import {
+  awsCredentialBySlug,
+  awsDisclaimer,
+  awsNodes,
+  isAwsGroup,
+  type AwsPath,
+  type AwsStep,
+} from "@/lib/aws-paths";
 
 function StepBadge({ step }: { step: AwsStep }) {
   const credential = awsCredentialBySlug(step.slug);
@@ -31,13 +38,24 @@ export function AwsPathCard({ path }: { path: AwsPath }) {
         </div>
       </header>
       <div className="gc-card-body">
-        <div className={path.flow.length > 4 ? "aws-flow is-compact" : "aws-flow"}>
-          {path.flow.map((item, index) => (
-            <div className="aws-flow-piece" key={`${item.slug}-${index}`}>
-              {index > 0 ? <Arrow dashed={item.optional} /> : null}
-              <StepBadge step={item} />
-            </div>
-          ))}
+        <div className={awsNodes(path.flow).length > 4 ? "aws-flow is-compact" : "aws-flow"}>
+          {path.flow.map((item, index) =>
+            isAwsGroup(item) ? (
+              <div
+                className={item.stack ? "aws-branch is-stack" : "aws-branch"}
+                key={item.group.map((step) => step.slug).join("-")}
+              >
+                {item.group.map((step) => (
+                  <StepBadge key={step.slug} step={step} />
+                ))}
+              </div>
+            ) : (
+              <div className="aws-flow-piece" key={`${item.slug}-${index}`}>
+                {index > 0 ? <Arrow dashed={item.optional} /> : null}
+                <StepBadge step={item} />
+              </div>
+            ),
+          )}
         </div>
         <aside>
           <p>{path.summary}</p>
