@@ -11,7 +11,6 @@ const heroSlides = [
     accent: "certification training",
     rest: " for African organisations",
     copy: "IntelliAfrica Cloud & AI teaches cloud platforms, migration, security, data, AI, and FinOps, and talks with organisations about how those skills fit their environment. AWS, Microsoft Azure, and Google Cloud are technologies in the courses, not a claim of official partnership.",
-    image: "/images/areas/hero-datacenter-aisle.jpg",
     primary: { href: "/contact", label: "Start now" },
     secondary: { href: "/courses", label: "Explore courses" },
   },
@@ -20,7 +19,6 @@ const heroSlides = [
     accent: "students and professionals",
     rest: "",
     copy: "The catalogue runs from foundations through advanced topics. A career path shows the skills in order. Completing a course does not award an AWS, Microsoft, Google, FinOps, or Alibaba Cloud certification.",
-    image: "/images/areas/hero-server-racks.jpg",
     primary: { href: "/learning-paths", label: "See career path" },
     secondary: { href: "/courses", label: "Browse courses" },
   },
@@ -29,7 +27,6 @@ const heroSlides = [
     accent: "services",
     rest: " for organisations",
     copy: "A consulting conversation covers readiness, a target shape for the environment, migration order, security, and what the team still needs to learn. Scope, fees, and timing are confirmed when an engagement is agreed.",
-    image: "/images/areas/hero-server-hall.jpg",
     primary: { href: "/#consulting", label: "See consulting" },
     secondary: { href: "/contact", label: "Start now" },
   },
@@ -38,7 +35,6 @@ const heroSlides = [
     accent: "corporate teams",
     rest: "",
     copy: "Employers can ask for a cohort on a platform, a career path, or a mix of cloud, security, data, and cost topics. Cohort length and fees are confirmed when the class is scheduled.",
-    image: "/images/areas/hero-corporate.jpg",
     primary: { href: "/contact", label: "Ask about a cohort" },
     secondary: { href: "/courses", label: "View the catalogue" },
   },
@@ -106,7 +102,7 @@ export function Landing({ courses }: LandingProps) {
         <div className="ct-hero-viewport">
           <div className="ct-hero-track" style={{ transform: `translateX(-${slide * 100}%)` }}>
             {heroSlides.map((item, index) => (
-              <div className="ct-hero-slide" key={item.image} aria-hidden={index !== slide}>
+              <div className="ct-hero-slide" key={item.title} aria-hidden={index !== slide}>
                 <div className="ct-wrap ct-hero-grid">
                   <div>
                     <h1>
@@ -123,10 +119,7 @@ export function Landing({ courses }: LandingProps) {
                     </div>
                   </div>
                   <div className="ct-orbits">
-                    <span className="ct-blob y" />
-                    <span className="ct-blob r" />
-                    <span className="ct-blob b" />
-                    <img src={item.image} alt="" />
+                    <img className="ct-graphic" src="/images/areas/cloud-logo-circles.png" alt="" />
                   </div>
                 </div>
               </div>
@@ -136,7 +129,7 @@ export function Landing({ courses }: LandingProps) {
         <div className="ct-hero-dots">
           {heroSlides.map((item, index) => (
             <button
-              key={item.image}
+              key={item.title}
               type="button"
               aria-label={`Show slide ${index + 1}`}
               aria-current={index === slide ? "true" : undefined}
@@ -151,7 +144,7 @@ export function Landing({ courses }: LandingProps) {
 
       <section className="ct-section">
         <div className="ct-wrap ct-split">
-          <div className="ct-orbits ct-orbits-flat">
+          <div className="ct-orbits ct-orbits-flat ct-orbits-clear">
             <span className="ct-blob y" />
             <span className="ct-blob r" />
             <span className="ct-blob b" />
