@@ -318,15 +318,21 @@
 .ct-blob.b { width: 72px; height: 72px; background: #2d9cdb; left: 36px; bottom: 16px; }
 
 .ct-orbits-clear {
-  width: 400px;
-  height: 400px;
-  min-height: 400px;
+  width: min(100%, 520px);
+  aspect-ratio: 520 / 460;
+  height: auto;
+  min-height: 0;
   margin-inline: auto;
 }
 
 .ct-orbits-clear img {
-  width: 240px;
-  height: 240px;
+  width: 68%;
+  height: auto;
+  aspect-ratio: 1000 / 893;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .ct-orbits-clear .ct-blob.y { width: 78px; height: 78px; top: 0; left: 0; }
@@ -334,8 +340,8 @@
 .ct-orbits-clear .ct-blob.b { width: 56px; height: 56px; top: auto; bottom: 4px; left: 4px; }
 
 @media (max-width: 520px) {
-  .ct-orbits-clear { width: 300px; height: 300px; min-height: 300px; }
-  .ct-orbits-clear img { width: 180px; height: 180px; }
+  .ct-orbits-clear { width: min(100%, 340px); aspect-ratio: 340 / 300; }
+  .ct-orbits-clear img { width: 62%; height: auto; }
   .ct-orbits-clear .ct-blob.y { width: 56px; height: 56px; }
   .ct-orbits-clear .ct-blob.r { width: 48px; height: 48px; }
   .ct-orbits-clear .ct-blob.b { width: 42px; height: 42px; }

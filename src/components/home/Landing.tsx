@@ -148,7 +148,7 @@ export function Landing({ courses }: LandingProps) {
             <span className="ct-blob y" />
             <span className="ct-blob r" />
             <span className="ct-blob b" />
-            <img src="/images/areas/section-explore-server-team.jpg" alt="" />
+            <img src="/images/areas/section-explore-network.png" alt="" />
           </div>
           <div>
             <h2>Explore our cloud courses and consulting conversations</h2>
