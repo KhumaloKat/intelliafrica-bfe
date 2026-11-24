@@ -9,11 +9,12 @@ export function OfferingView({ offering }: { offering: Offering }) {
         <section className="ct-section">
           <div className="ct-wrap">
             <h2>How the work is sequenced</h2>
-            <ol className="ct-steps">
+            <ol className="ct-sequence">
               {offering.steps.map((step, index) => (
                 <li key={step.title}>
                   <strong>
-                    {String(index + 1).padStart(2, "0")} {step.title}
+                    <em>{String(index + 1).padStart(2, "0")}</em>
+                    {step.title}
                   </strong>
                   <span>{step.text}</span>
                 </li>

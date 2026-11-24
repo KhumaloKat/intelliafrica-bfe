@@ -9,7 +9,7 @@ const outcomes = [
   { title: "Modernise applications", href: "/services/cloudmove", text: "Patterns inside CloudMove" },
   { title: "Use AI", href: "/ai-data", text: "CloudAI" },
   { title: "Hand over operations", href: "/services/cloudcare", text: "CloudCare" },
-  { title: "Train the staff", href: "/academy#enterprise", text: "Enterprise Cloud Academy" },
+  { title: "Train the staff", href: "/academy#talent", text: "Corporate cohorts and workplace learning" },
   { title: "Meet cloud talent", href: "/academy#talent", text: "CloudTalent" },
 ];
 

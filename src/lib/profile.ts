@@ -340,7 +340,7 @@ export function getIndustry(slug: string) {
 export const academyAudiences = [
   { title: "Students and graduates", href: "/professionals", text: "A first path into cloud, data, AI, security, or FinOps." },
   { title: "Working professionals", href: "/learning-paths", text: "A role path through the published catalogue." },
-  { title: "Corporate teams", href: "/academy#enterprise", text: "A cohort mapped to roles the employer already has." },
+  { title: "Corporate teams", href: "/academy#talent", text: "A cohort mapped to roles the employer already has." },
   { title: "Universities and colleges", href: "/industries/education", text: "Faculty, students, labs, and workplace learning, scoped with the institution." },
   { title: "Government", href: "/industries/government", text: "A skills programme beside a cloud or data project." },
 ];
@@ -354,19 +354,6 @@ export const deliveryModels = [
   "Corporate or university cohort",
   "Workplace learning and internships, when a host agrees",
   "A short executive briefing",
-];
-
-export const enterpriseSteps = [
-  "Workforce picture",
-  "Skills gap",
-  "Role mapping",
-  "Career path",
-  "Instructor-led sessions",
-  "Hands-on work",
-  "Exam preparation where a vendor exam exists",
-  "A project the team can show",
-  "A simple competency view",
-  "A plan for the next cycle",
 ];
 
 export const careerStarts = [

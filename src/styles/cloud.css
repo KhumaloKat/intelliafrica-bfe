@@ -382,22 +382,34 @@ html[data-theme="dark"] .contact-us select {
 .cloud-catalogue-tools .filters ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   margin: 0 0 12px;
   padding: 0;
   list-style: none;
 }
 
-.cloud-catalogue-tools .filters button {
-  border: 1px solid #dce6f4;
-  border-radius: 999px;
+.ia-site .cloud-catalogue-tools .filters li,
+.cloud-catalogue-tools .filters li {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
   background: transparent;
-  color: inherit;
-  padding: 8px 14px;
-  cursor: pointer;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.cloud-catalogue-tools .filters button.active,
+.cloud-catalogue-tools .filters button {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  padding: 10px 18px;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: none;
+}
+
 .cloud-catalogue-tools .filters button:focus-visible,
 .cloud-btn:focus-visible,
 .cloud-text-link:focus-visible,
@@ -406,10 +418,20 @@ html[data-theme="dark"] .contact-us select {
   outline-offset: 2px;
 }
 
+.cloud-catalogue-tools .filters button.active,
+.ia-site section.meetings-page .cloud-catalogue-tools .filters li:hover,
+.ia-site section.meetings-page .cloud-catalogue-tools .filters li:has(button.active) {
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+  transform: none;
+}
+
 .cloud-catalogue-tools .filters button.active {
   background: #1267e5;
   color: #ffffff;
   border-color: #1267e5;
+  outline: none;
 }
 
 .cloud-result-count {

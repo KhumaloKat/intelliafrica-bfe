@@ -5,7 +5,6 @@ import {
   academyAudiences,
   careerStarts,
   deliveryModels,
-  enterpriseSteps,
 } from "@/lib/profile";
 
 export const metadata: Metadata = {
@@ -99,24 +98,6 @@ export default function AcademyPage() {
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="ct-section" id="enterprise">
-        <div className="ct-wrap">
-          <h2>Enterprise Cloud Academy</h2>
-          <p className="ct-lead">
-            An employer can buy a programme for a team rather than a pile of unrelated courses.
-            The sequence below is the shape of that conversation.
-          </p>
-          <ol className="ct-steps">
-            {enterpriseSteps.map((step, index) => (
-              <li key={step}>
-                <strong>{String(index + 1).padStart(2, "0")}</strong>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
