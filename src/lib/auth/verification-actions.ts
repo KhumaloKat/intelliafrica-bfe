@@ -15,7 +15,7 @@ import {
 } from "@/lib/auth/otp";
 import { passwordSchema } from "@/lib/auth/password-policy";
 import { prisma } from "@/lib/db";
-import { isOtpEmailConfigured } from "@/lib/email/config";
+import { isOtpEmailConfigured } from "@/lib/email/resend";
 import { sendPasswordResetOtp, sendVerificationOtp } from "@/lib/email/otp-mail";
 import { fulfillApprovedPendingEnrollmentRequests } from "@/lib/enrollment-requests/fulfill";
 
@@ -161,7 +161,7 @@ export async function resendVerificationOtpAction(
         return {
           error:
             result.reason ||
-            "We could not send the verification email. Check EmailJS and try again.",
+            "We could not send the verification email. Please try again in a moment.",
           message: "",
         };
       }

@@ -15,8 +15,7 @@ export default function VerifyEmailError({
             <h2>Unable to load this page</h2>
             <p className="page-heading-intro">
               The verification page hit a server error. Reload and try Resend
-              code again. If email still does not arrive, EmailJS Gmail must
-              allow sending on your behalf.
+              code again.
             </p>
             <button type="button" className="btn btn-primary" onClick={reset}>
               Try again

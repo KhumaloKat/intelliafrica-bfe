@@ -7,16 +7,65 @@ export type ResendSendResult = { ok: true } | { ok: false; reason: string };
 function getResendConfig() {
   return {
     apiKey: process.env.RESEND_API_KEY?.trim() ?? "",
-    from:
-      process.env.RESEND_FROM?.trim() ||
-      "IntelliAfrica <noreply@intelliafricadrone.co.za>",
+    from: process.env.RESEND_FROM?.trim() ?? "",
     to: process.env.CONTACT_TO_EMAIL?.trim() ?? "",
   };
 }
 
+export function isResendConfigured() {
+  const { apiKey, from } = getResendConfig();
+  return Boolean(apiKey && from);
+}
+
+export function isOtpEmailConfigured() {
+  return isResendConfigured();
+}
+
 export function isContactEmailConfigured() {
-  const { apiKey, to } = getResendConfig();
-  return Boolean(apiKey && to);
+  const { to } = getResendConfig();
+  return isResendConfigured() && Boolean(to);
+}
+
+async function sendMail({
+  to,
+  subject,
+  text,
+  html,
+  replyTo,
+}: {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  replyTo?: string;
+}): Promise<ResendSendResult> {
+  const { apiKey, from } = getResendConfig();
+  if (!apiKey || !from) {
+    return { ok: false, reason: "Set RESEND_API_KEY and RESEND_FROM." };
+  }
+  if (!to) {
+    return { ok: false, reason: "No recipient address is set." };
+  }
+
+  try {
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from,
+      to,
+      replyTo,
+      subject,
+      text,
+      html,
+    });
+    if (error) {
+      console.error("[resend]", error);
+      return { ok: false, reason: error.message };
+    }
+    return { ok: true };
+  } catch (error) {
+    console.error("[resend]", error);
+    return { ok: false, reason: "Could not send the email." };
+  }
 }
 
 export async function sendContactEmail({
@@ -30,43 +79,170 @@ export async function sendContactEmail({
   subject: string;
   message: string;
 }): Promise<ResendSendResult> {
-  const { apiKey, from, to } = getResendConfig();
-  if (!apiKey || !to) {
-    return { ok: false, reason: "Resend is not configured." };
+  const { to } = getResendConfig();
+  if (!to) {
+    return { ok: false, reason: "Set CONTACT_TO_EMAIL." };
   }
 
-  try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from,
-      to,
-      replyTo: email,
-      subject: `[IntelliAfrica] ${subject}`,
-      text: [
-        `New contact message from ${name} <${email}>`,
-        "",
-        `Subject: ${subject}`,
-        "",
-        message,
-      ].join("\n"),
-      html: `
-        <p><strong>New contact message</strong></p>
-        <p><strong>Name:</strong> ${escapeHtml(name)}<br />
-        <strong>Email:</strong> ${escapeHtml(email)}<br />
-        <strong>Subject:</strong> ${escapeHtml(subject)}</p>
-        <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
-      `,
-    });
+  return sendMail({
+    to,
+    replyTo: email,
+    subject: `[IntelliAfrica] ${subject}`,
+    text: [
+      `New contact message from ${name} <${email}>`,
+      "",
+      `Subject: ${subject}`,
+      "",
+      message,
+    ].join("\n"),
+    html: `
+      <p><strong>New contact message</strong></p>
+      <p><strong>Name:</strong> ${escapeHtml(name)}<br />
+      <strong>Email:</strong> ${escapeHtml(email)}<br />
+      <strong>Subject:</strong> ${escapeHtml(subject)}</p>
+      <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
+    `,
+  });
+}
 
-    if (error) {
-      console.error("[resend] contact", error);
-      return { ok: false, reason: error.message };
-    }
-    return { ok: true };
-  } catch (error) {
-    console.error("[resend] contact", error);
-    return { ok: false, reason: "Could not send the contact email." };
+export type TrainingRequestMail = {
+  courseTitle: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  organization: string;
+  country: string;
+  trainingType: string;
+  preferredDate: string;
+  preferredLocation: string;
+  numberOfParticipants: string;
+  experienceLevel: string;
+  message: string;
+  submittedAt: string;
+};
+
+export async function sendTrainingRequestEmail(
+  input: TrainingRequestMail,
+): Promise<ResendSendResult> {
+  const { to } = getResendConfig();
+  if (!to) {
+    return { ok: false, reason: "Set CONTACT_TO_EMAIL." };
   }
+
+  const lines = [
+    ["Course", input.courseTitle],
+    ["Name", input.fullName],
+    ["Email", input.email],
+    ["Phone", input.phone],
+    ["Organization", input.organization],
+    ["Country", input.country],
+    ["Training type", input.trainingType],
+    ["Preferred date", input.preferredDate],
+    ["Preferred location", input.preferredLocation],
+    ["Participants", input.numberOfParticipants],
+    ["Experience", input.experienceLevel],
+    ["Submitted", input.submittedAt],
+  ] as const;
+
+  return sendMail({
+    to,
+    replyTo: input.email,
+    subject: `[IntelliAfrica] Training request: ${input.courseTitle}`,
+    text: [
+      "A new training request was submitted.",
+      "",
+      ...lines.map(([label, value]) => `${label}: ${value}`),
+      "",
+      "Message:",
+      input.message,
+    ].join("\n"),
+    html: `
+      <p><strong>New training request</strong></p>
+      <p>${lines
+        .map(
+          ([label, value]) =>
+            `<strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}`,
+        )
+        .join("<br />")}</p>
+      <p><strong>Message:</strong><br />${escapeHtml(input.message).replace(/\n/g, "<br />")}</p>
+    `,
+  });
+}
+
+export async function sendAccountOtpEmail({
+  fullName,
+  email,
+  otpCode,
+  purpose,
+}: {
+  fullName: string;
+  email: string;
+  otpCode: string;
+  purpose: "verify" | "reset";
+}): Promise<ResendSendResult> {
+  const verifying = purpose === "verify";
+  const subject = verifying
+    ? "Your IntelliAfrica verification code"
+    : "Your IntelliAfrica password reset code";
+  const intro = verifying
+    ? "Use this code to verify your IntelliAfrica account."
+    : "Use this code to reset your IntelliAfrica password.";
+  const name = fullName.trim() || "there";
+
+  return sendMail({
+    to: email,
+    subject,
+    text: [`Hello ${name},`, "", intro, "", otpCode, "", "This code expires in 10 minutes.", "", "If you did not ask for this, you can ignore the email."].join("\n"),
+    html: `
+      <p>Hello ${escapeHtml(name)},</p>
+      <p>${escapeHtml(intro)}</p>
+      <p style="font-size:28px;letter-spacing:6px;font-weight:700;">${escapeHtml(otpCode)}</p>
+      <p>This code expires in 10 minutes.</p>
+      <p>If you did not ask for this, you can ignore the email.</p>
+    `,
+  });
+}
+
+export async function sendQuoteEmail({
+  fullName,
+  email,
+  courseTitle,
+  amount,
+  currency,
+  message,
+}: {
+  fullName: string;
+  email: string;
+  courseTitle: string;
+  amount: string;
+  currency: string;
+  message: string;
+}): Promise<ResendSendResult> {
+  const name = fullName.trim() || "there";
+  const quoteLine = `${amount} ${currency}`.trim();
+  const note = message.trim();
+
+  return sendMail({
+    to: email,
+    subject: `[IntelliAfrica] Quote for ${courseTitle}`,
+    text: [
+      `Hello ${name},`,
+      "",
+      `Here is a quote for ${courseTitle}: ${quoteLine}.`,
+      note ? "" : null,
+      note || null,
+      "",
+      "This quote is from IntelliAfrica. Completing a course does not award a vendor certification.",
+    ]
+      .filter((line) => line !== null)
+      .join("\n"),
+    html: `
+      <p>Hello ${escapeHtml(name)},</p>
+      <p>Here is a quote for <strong>${escapeHtml(courseTitle)}</strong>: ${escapeHtml(quoteLine)}.</p>
+      ${note ? `<p>${escapeHtml(note).replace(/\n/g, "<br />")}</p>` : ""}
+      <p>This quote is from IntelliAfrica. Completing a course does not award a vendor certification.</p>
+    `,
+  });
 }
 
 function escapeHtml(value: string) {

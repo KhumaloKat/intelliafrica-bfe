@@ -1,13 +1,9 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
-import {
-  createEnrollmentRequest,
-  recordEnrollmentRequestNotification,
-} from "@/lib/enrollment-requests/actions";
+import { useActionState } from "react";
+import { createEnrollmentRequest } from "@/lib/enrollment-requests/actions";
 import { initialCreateEnrollmentRequestState } from "@/lib/enrollment-requests/form-state";
 import { EXPERIENCE_LEVELS, TRAINING_TYPES } from "@/lib/enrollment-requests/schemas";
-import { sendTrainingRequestNotification } from "@/lib/emailjs/send-training-request";
 
 type EnrollmentRequestFormProps = {
   courseId: string;
@@ -28,37 +24,6 @@ export function EnrollmentRequestForm({
     createEnrollmentRequest,
     initialCreateEnrollmentRequestState,
   );
-  const [emailNote, setEmailNote] = useState("");
-  const notifiedId = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (state.status !== "success" || !state.notify || !state.requestId) {
-      return;
-    }
-    if (notifiedId.current === state.requestId) {
-      return;
-    }
-    notifiedId.current = state.requestId;
-    let cancelled = false;
-    void sendTrainingRequestNotification(state.notify)
-      .then(async () => {
-        await recordEnrollmentRequestNotification(state.requestId!, true);
-        if (!cancelled) {
-          setEmailNote("");
-        }
-      })
-      .catch(async () => {
-        await recordEnrollmentRequestNotification(state.requestId!, false);
-        if (!cancelled) {
-          setEmailNote(
-            "Your request was saved. We could not send the automatic admin email, but the academy can still see it in the dashboard.",
-          );
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [state]);
 
   const success = submitted || state.status === "success";
 
@@ -70,7 +35,7 @@ export function EnrollmentRequestForm({
           Your training request has been submitted successfully. Our team will review
           your request and contact you with availability and a quotation.
         </p>
-        {emailNote ? <p>{emailNote}</p> : null}
+        {state.emailNote ? <p>{state.emailNote}</p> : null}
       </div>
     );
   }

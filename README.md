@@ -15,7 +15,7 @@ Professional cloud and AI training. This is a Next.js site with a public catalog
 - Next.js 16 (App Router) and React 19
 - Prisma 6 and PostgreSQL
 - Auth.js v5 (credentials + OTP)
-- EmailJS for contact, training requests, and OTP mail
+- Resend for contact mail, training-request alerts, verification and reset codes, and quotes
 - Vercel-ready production build (`prisma generate` and `prisma migrate deploy` run before `next build`)
 
 ## Local setup
@@ -37,9 +37,9 @@ Copy `.env.example` to `.env` and set at least:
 | `AUTH_URL` | `http://localhost:3000` locally |
 | `AUTH_TRUST_HOST` | `true` |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Optional; creates an admin user on seed |
-| `NEXT_PUBLIC_EMAILJS_*` | Contact / quote forms |
-| `EMAILJS_OTP_TEMPLATE_ID` | Email verification and login OTP |
-| `EMAILJS_PRIVATE_KEY` | Required for server-side OTP email in production |
+| `RESEND_API_KEY` | Sends every site email |
+| `RESEND_FROM` | Verified sender, for example `IntelliAfrica <noreply@your-domain>` |
+| `CONTACT_TO_EMAIL` | Inbox for contact forms and training-request alerts |
 
 Generate `AUTH_SECRET` (PowerShell):
 
@@ -97,7 +97,7 @@ Open [http://localhost:3000](http://localhost:3000).
    - `AUTH_SECRET`
    - `AUTH_TRUST_HOST=true`
    - `AUTH_URL` — `https://your-project.vercel.app` (or your custom domain)
-   - EmailJS keys as used locally
+   - `RESEND_API_KEY`, `RESEND_FROM`, and `CONTACT_TO_EMAIL`
 3. Deploy. The build generates the Prisma client, runs migrations when `DATABASE_URL` is set, then builds Next.js. An empty `DATABASE_URL` still compiles, but the live site cannot reach Postgres until that variable has the hosted connection string.
 4. Seed production **once** from your machine (do not seed on every deploy):
 

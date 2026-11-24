@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import type { CreateEnrollmentRequestState } from "@/lib/enrollment-requests/form-state";
 import { isEnrollmentRequestRateLimited } from "@/lib/enrollment-requests/rate-limit";
 import { createEnrollmentRequestSchema } from "@/lib/enrollment-requests/schemas";
+import { sendTrainingRequestEmail } from "@/lib/email/resend";
 
 const SUCCESS_MESSAGE =
   "Your training request has been submitted successfully. Our team will review your request and contact you with availability and a quotation.";
@@ -149,28 +150,35 @@ export async function createEnrollmentRequest(
       },
     });
 
+    const mailed = await sendTrainingRequestEmail({
+      courseTitle: course.title,
+      fullName: request.fullName,
+      email: request.email,
+      phone: request.phone,
+      organization: dash(request.organization),
+      country: dash(request.country),
+      trainingType: request.trainingType,
+      preferredDate: request.preferredDate
+        ? request.preferredDate.toISOString().slice(0, 10)
+        : "—",
+      preferredLocation: dash(request.preferredLocation),
+      numberOfParticipants: String(request.numberOfParticipants),
+      experienceLevel: dash(request.experienceLevel),
+      message: dash(request.message),
+      submittedAt: request.createdAt.toISOString(),
+    });
+    await recordEnrollmentRequestNotification(request.id, mailed.ok);
+    if (!mailed.ok) {
+      console.error("[createEnrollmentRequest] mail", mailed.reason);
+    }
+
     return {
       status: "success",
       message: SUCCESS_MESSAGE,
       requestId: request.id,
-      notify: {
-        request_id: request.id,
-        course_title: course.title,
-        full_name: request.fullName,
-        email: request.email,
-        phone: request.phone,
-        organization: dash(request.organization),
-        country: dash(request.country),
-        training_type: request.trainingType,
-        preferred_date: request.preferredDate
-          ? request.preferredDate.toISOString().slice(0, 10)
-          : "—",
-        preferred_location: dash(request.preferredLocation),
-        number_of_participants: String(request.numberOfParticipants),
-        experience_level: dash(request.experienceLevel),
-        message: dash(request.message),
-        submitted_at: request.createdAt.toISOString(),
-      },
+      emailNote: mailed.ok
+        ? undefined
+        : "Your request was saved. We could not send the automatic admin email, but the academy can still see it in the dashboard.",
     };
   } catch (error) {
     console.error("[createEnrollmentRequest]", error);

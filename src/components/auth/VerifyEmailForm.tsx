@@ -40,8 +40,8 @@ export function VerifyEmailForm({
             </p>
             {mailFailed ? (
               <p className="auth-form-error" role="alert">
-                We could not send that email just now. Use Resend code after
-                EmailJS Gmail has send permission, or try again shortly.
+                We could not send that email just now. Use Resend code, or try
+                again shortly.
               </p>
             ) : null}
           </div>
