@@ -6,14 +6,14 @@ import { getPublishedCourses } from "@/lib/server/courses";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Cloud & AI courses",
-  description: `${site.name} course catalogue for cloud computing, artificial intelligence, data, DevOps, security, and FinOps.`,
+  title: "Courses",
+  description: `${site.name} course catalogue.`,
 };
 
 export default async function CoursesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; category?: string }>;
+  searchParams: Promise<{ q?: string }>;
 }) {
   const params = await searchParams;
   const courses = await getPublishedCourses();
@@ -24,11 +24,12 @@ export default async function CoursesPage({
         <div className="container">
           <div className="row">
             <div className="col-lg-12">
-              <h6>Cloud and AI training</h6>
+              <h6>Training catalogue</h6>
               <h2>Courses</h2>
               <p className="page-heading-intro">
-                Filter the catalogue by All, AWS, Google Cloud, MS Azure, FinOps, or Alibaba Cloud.
-                Duration and fees are added when a cohort is confirmed.
+                Sixty-three modules across energy, buildings, and farms.
+                Request a single module or a full programme. Duration and fees
+                are confirmed with the class.
               </p>
             </div>
           </div>
@@ -37,11 +38,7 @@ export default async function CoursesPage({
       <section className="meetings-page" id="course-catalogue">
         <div className="container">
           <div className="row">
-            <CourseCatalogue
-              courses={courses}
-              initialQuery={params.q ?? ""}
-              initialCategory={params.category ?? ""}
-            />
+            <CourseCatalogue courses={courses} initialQuery={params.q ?? ""} />
           </div>
         </div>
         <Footer />

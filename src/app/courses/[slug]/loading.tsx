@@ -4,7 +4,7 @@ export default function CourseDetailLoading() {
       <div className="container">
         <div className="row">
           <div className="col-lg-12">
-            <h6>Cloud &amp; AI training</h6>
+            <h6>Training catalogue</h6>
             <h2>Course</h2>
             <p className="page-heading-intro">Loading course details…</p>
           </div>

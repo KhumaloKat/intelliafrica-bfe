@@ -7,6 +7,8 @@
     "build": "node scripts/build.mjs",
     "db:seed:team": "tsx prisma/seed-team.ts",
     "db:seed:catalogue": "tsx prisma/seed-catalogue.ts",
+    "db:seed:programmes": "tsx prisma/seed-programmes.ts",
+    "db:seed:bfe": "tsx prisma/seed-bfe-modules.ts",
     "db:seed:students": "tsx prisma/seed-students.ts",
     "start": "next start",
     "lint": "eslint .",

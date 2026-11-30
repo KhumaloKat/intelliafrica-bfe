@@ -24,39 +24,9 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
-  {
-    label: "Platforms",
-    href: "/platforms",
-    image: "/images/cloud/data-centre.jpg",
-    children: [
-      { label: "All platforms", href: "/platforms", note: "How the platforms are grouped" },
-      { label: "AWS", href: "/platforms/aws", note: "Amazon Web Services courses" },
-      { label: "Azure", href: "/platforms/azure", note: "Microsoft Azure courses" },
-      { label: "Google Cloud", href: "/platforms/google-cloud", note: "Google Cloud courses" },
-      { label: "FinOps", href: "/platforms/finops", note: "Cost practice and study targets" },
-      { label: "Alibaba Cloud", href: "/platforms/alibaba-cloud", note: "Academy study targets" },
-    ],
-  },
+  { label: "Programmes", href: "/programmes" },
   { label: "Courses", href: "/courses" },
-  {
-    label: "Certificate training",
-    href: "/learning-paths",
-    image: "/images/cloud/analytics.jpg",
-    children: [
-      { label: "Cloud Engineer", href: "/learning-paths#cloud-engineer", note: "Infrastructure and automation" },
-      { label: "Cloud Architect", href: "/learning-paths#cloud-architect", note: "Design and trade-offs" },
-      { label: "DevOps Engineer", href: "/learning-paths#devops-engineer", note: "Pipelines and delivery" },
-      { label: "AI Engineer", href: "/learning-paths#ai-engineer", note: "AI features in the cloud" },
-      { label: "Data Engineer", href: "/learning-paths#data-engineer", note: "Pipelines and databases" },
-      { label: "Machine Learning Engineer", href: "/learning-paths#machine-learning-engineer", note: "Models and deployment" },
-      { label: "Cloud Security Engineer", href: "/learning-paths#cloud-security-engineer", note: "Identity and operations" },
-      { label: "Network Engineer", href: "/learning-paths#network-engineer", note: "Cloud networking" },
-      { label: "Database Engineer", href: "/learning-paths#database-engineer", note: "Databases and administration" },
-      { label: "Generative AI Builder", href: "/learning-paths#generative-ai-builder", note: "Generative systems" },
-      { label: "FinOps Practitioner", href: "/learning-paths#finops-practitioner", note: "Cost visibility" },
-      { label: "Alibaba Cloud Engineer", href: "/learning-paths#alibaba-cloud-engineer", note: "Alibaba Cloud study order" },
-    ],
-  },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -103,7 +73,7 @@ export function Header({ user }: { user: HeaderUser }) {
 
       const scrollPos = window.scrollY + 80;
       let current = "top";
-      for (const id of ["top", "platforms", "courses"] as const) {
+      for (const id of ["top", "courses"] as const) {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= scrollPos) {
           current = id;
@@ -181,11 +151,8 @@ export function Header({ user }: { user: HeaderUser }) {
     if (item.href === "/courses" || item.label === "Courses") {
       return pathname.startsWith("/courses");
     }
-    if (item.href === "/learning-paths") {
-      return pathname.startsWith("/learning-paths");
-    }
-    if (item.href === "/platforms" || item.label === "Platforms") {
-      return pathname.startsWith("/platforms");
+    if (item.href === "/programmes" || item.label === "Programmes") {
+      return pathname.startsWith("/programmes");
     }
     if (
       (item.href === "/about" || item.label === "About") &&

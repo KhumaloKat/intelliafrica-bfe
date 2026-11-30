@@ -232,7 +232,7 @@ export async function sendQuoteEmail({
       note ? "" : null,
       note || null,
       "",
-      "This quote is from IntelliAfrica. Completing a course does not award a vendor certification.",
+      "This quote is from IntelliAfrica Academy.",
     ]
       .filter((line) => line !== null)
       .join("\n"),
@@ -240,7 +240,7 @@ export async function sendQuoteEmail({
       <p>Hello ${escapeHtml(name)},</p>
       <p>Here is a quote for <strong>${escapeHtml(courseTitle)}</strong>: ${escapeHtml(quoteLine)}.</p>
       ${note ? `<p>${escapeHtml(note).replace(/\n/g, "<br />")}</p>` : ""}
-      <p>This quote is from IntelliAfrica. Completing a course does not award a vendor certification.</p>
+      <p>This quote is from IntelliAfrica Academy.</p>
     `,
   });
 }

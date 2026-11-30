@@ -13,7 +13,7 @@ export default function ContactPage() {
         <div className="container">
           <div className="row">
             <div className="col-lg-12">
-              <h6>Cloud &amp; AI training</h6>
+              <h6>Building, farm, and energy</h6>
               <h2>Contact</h2>
             </div>
           </div>

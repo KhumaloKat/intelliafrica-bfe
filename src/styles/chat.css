@@ -14,7 +14,7 @@
   height: 58px;
   border: 0;
   border-radius: 50%;
-  background: #1267e5;
+  background: #1f8a4d;
   color: #fff;
   box-shadow: 0 10px 24px rgba(6, 27, 62, 0.28);
   cursor: pointer;
@@ -92,7 +92,7 @@
 
 .ia-chat-log .is-user {
   align-self: flex-end;
-  background: #1267e5;
+  background: #1f8a4d;
   color: #fff;
 }
 
@@ -108,7 +108,7 @@
   border: 1px solid #dce6f4;
   border-radius: 999px;
   background: #fff;
-  color: #0b4da5;
+  color: #0f3d2e;
   font: inherit;
   font-size: 12px;
   padding: 6px 10px;
@@ -134,7 +134,7 @@
 
 .ia-chat-form button {
   border-radius: 12px;
-  background: #1267e5;
+  background: #1f8a4d;
   color: #fff;
   font-weight: 700;
 }

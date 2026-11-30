@@ -9,34 +9,10 @@ export function SubHeader() {
             <div className="right-icons">
               <ul>
                 <li>
-                  <a
-                    href={contactInfo.socials.facebook}
-                    aria-label="Facebook"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <i className="fa fa-facebook"></i>
-                  </a>
+                  <a href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}>{contactInfo.phone}</a>
                 </li>
                 <li>
-                  <a
-                    href={contactInfo.socials.instagram}
-                    aria-label="Instagram"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <i className="fa fa-instagram"></i>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={contactInfo.socials.linkedin}
-                    aria-label="LinkedIn"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <i className="fa fa-linkedin"></i>
-                  </a>
+                  <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
                 </li>
               </ul>
             </div>

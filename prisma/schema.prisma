@@ -64,6 +64,33 @@ enum EmailVerificationPurpose {
   LOGIN_GRANT
 }
 
+enum ProgrammeDomain {
+  ENERGY
+  BUILDINGS
+  FARMS
+}
+
+enum ProjectStatus {
+  DRAFT
+  ACTIVE
+  HANDOVER
+  ARCHIVED
+}
+
+enum ProjectStageStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum ProjectFileKind {
+  BILL
+  DRAWING
+  MAP
+  REPORT
+  OTHER
+}
+
 // Auth.js uses JWT sessions. Account/Session adapter tables are intentionally omitted.
 model User {
   id               String                   @id @default(cuid())
@@ -83,6 +110,8 @@ model User {
   enrollmentRequests   EnrollmentRequest[] @relation("EnrollmentRequestApplicant")
   reviewedRequests     EnrollmentRequest[] @relation("EnrollmentRequestReviewer")
   verificationTokens   EmailVerificationToken[]
+  clients              Client[]
+  projects             Project[]
 }
 
 model EmailVerificationToken {
@@ -136,6 +165,12 @@ model Course {
   certificates          Certificate[]
   enrollmentRequests    EnrollmentRequest[]
   learningPaths         LearningPathCourse[]
+  programme             Programme?       @relation(fields: [programmeId], references: [id], onDelete: SetNull)
+  programmeStage        ProgrammeStage?  @relation(fields: [programmeStageId], references: [id], onDelete: SetNull)
+  programmeId           String?
+  programmeStageId      String?
+
+  @@index([programmeId, sortOrder])
 }
 
 model LearningPath {
@@ -364,4 +399,130 @@ model TeamMember {
   reports     TeamMember[] @relation("TeamOrg")
 
   @@index([sortOrder])
+}
+
+// Consulting workspace. Learners stay STUDENT; they also own clients and projects.
+// A separate CONSULTANT role is not added so login, JWT, and enrolment stay as they are.
+
+model Programme {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  code        String            @unique
+  domain      ProgrammeDomain
+  shortName   String
+  title       String
+  summary     String            @db.Text
+  sortOrder   Int               @default(0)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  stages      ProgrammeStage[]
+  courses     Course[]
+  projects    Project[]
+}
+
+model ProgrammeStage {
+  id               String         @id @default(cuid())
+  programmeId      String
+  slug             String
+  number           String
+  title            String
+  summary          String         @db.Text
+  sortOrder        Int
+  defaultChecklist String[]
+  programme        Programme      @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+  courses          Course[]
+  projectStages    ProjectStage[]
+  currentProjects  Project[]      @relation("ProjectCurrentStage")
+
+  @@unique([programmeId, slug])
+  @@unique([programmeId, sortOrder])
+  @@index([programmeId, sortOrder])
+}
+
+model Client {
+  id           String    @id @default(cuid())
+  ownerId      String
+  name         String
+  organization String?
+  email        String?
+  phone        String?
+  address      String?
+  notes        String?   @db.Text
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  owner        User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  projects     Project[]
+
+  @@index([ownerId, createdAt])
+}
+
+model Project {
+  id             String        @id @default(cuid())
+  ownerId        String
+  clientId       String
+  programmeId    String
+  currentStageId String?
+  title          String
+  siteName       String?
+  location       String?
+  status         ProjectStatus @default(DRAFT)
+  notes          String?       @db.Text
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  owner          User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  client         Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  programme      Programme     @relation(fields: [programmeId], references: [id], onDelete: Restrict)
+  currentStage   ProgrammeStage? @relation("ProjectCurrentStage", fields: [currentStageId], references: [id], onDelete: SetNull)
+  stages         ProjectStage[]
+  files          ProjectFile[]
+
+  @@index([ownerId, status])
+  @@index([clientId])
+  @@index([programmeId, status])
+}
+
+model ProjectStage {
+  id               String             @id @default(cuid())
+  projectId        String
+  programmeStageId String
+  status           ProjectStageStatus @default(NOT_STARTED)
+  notes            String?            @db.Text
+  payload          Json?
+  startedAt        DateTime?
+  completedAt      DateTime?
+  project          Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  programmeStage   ProgrammeStage     @relation(fields: [programmeStageId], references: [id], onDelete: Restrict)
+  files            ProjectFile[]
+  checklist        ChecklistItem[]
+
+  @@unique([projectId, programmeStageId])
+  @@index([projectId])
+}
+
+model ProjectFile {
+  id             String          @id @default(cuid())
+  projectId      String
+  projectStageId String?
+  kind           ProjectFileKind @default(OTHER)
+  originalName   String
+  mimeType       String
+  storagePath    String
+  sizeBytes      Int?
+  createdAt      DateTime        @default(now())
+  project        Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectStage   ProjectStage?   @relation(fields: [projectStageId], references: [id], onDelete: SetNull)
+
+  @@index([projectId, kind])
+  @@index([projectStageId])
+}
+
+model ChecklistItem {
+  id             String       @id @default(cuid())
+  projectStageId String
+  label          String
+  done           Boolean      @default(false)
+  sortOrder      Int
+  projectStage   ProjectStage @relation(fields: [projectStageId], references: [id], onDelete: Cascade)
+
+  @@index([projectStageId, sortOrder])
 }

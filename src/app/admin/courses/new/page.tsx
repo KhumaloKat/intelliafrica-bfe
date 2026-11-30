@@ -31,7 +31,7 @@ export default async function NewAdminCoursePage() {
             description: "",
             overview: "",
             categoryId: categories[0]?.id ?? "",
-            image: "/images/cloud/data-centre.jpg",
+            image: "/intelliafrica-logo.png",
             previewVideoUrl: "",
             level: "",
             platform: "",

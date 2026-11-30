@@ -120,9 +120,7 @@ export function ContactUs() {
                 <li>
                   <h6>Website URL</h6>
                   <span>
-                    <a href="https://www.intelliafricadrone.co.za">
-                      {contactInfo.website}
-                    </a>
+                    <a href={contactInfo.websiteUrl}>{contactInfo.website}</a>
                   </span>
                 </li>
               </ul>

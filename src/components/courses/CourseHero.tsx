@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Course } from "@/lib/data";
+import { site, type Course } from "@/lib/data";
 import { EnrolCTA, type EnrollmentCtaMode } from "@/components/courses/EnrolCTA";
 import { ShareCourse } from "@/components/courses/ShareCourse";
 
@@ -11,7 +11,7 @@ type CourseHeroProps = {
 
 export function CourseHero({ course, courseId, enrollmentMode }: CourseHeroProps) {
   const meta = [
-    "Intelliafrica Cloud & AI",
+    site.name,
     course.platform || null,
     course.level || null,
     course.durationLabel || null,

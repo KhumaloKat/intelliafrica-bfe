@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 type Turn = { role: "user" | "assistant"; content: string };
 
-const starters = ["What courses do you offer?", "Show me a career path", "How do I contact you?"];
+const starters = ["What programmes do you offer?", "How do I contact you?"];
 
 export function CompanyChat() {
   const titleId = useId();
@@ -16,7 +16,7 @@ export function CompanyChat() {
     {
       role: "assistant",
       content:
-        "Hello. I can help with IntelliAfrica courses, career paths, consulting, and contact details. Completing a course does not award a vendor certification.",
+        "Hello. I can help with IntelliAfrica Academy programmes and contact details.",
     },
   ]);
 

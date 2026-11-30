@@ -1,6 +1,8 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { seedCatalogueCourses } from "./seed-catalogue";
+import { seedProgrammes } from "./seed-programmes";
+import { seedBfeModules } from "./seed-bfe-modules";
 import { seedTeamMembers } from "./seed-team";
 import { seedStudents } from "./seed-students";
 
@@ -8,6 +10,8 @@ const prisma = new PrismaClient();
 
 async function main() {
   await seedCatalogueCourses(prisma);
+  await seedProgrammes(prisma);
+  await seedBfeModules(prisma);
 
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD;

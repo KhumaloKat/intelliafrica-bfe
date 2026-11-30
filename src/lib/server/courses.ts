@@ -14,6 +14,11 @@ const publishedCourse = {
   published: true,
 } satisfies Prisma.CourseWhereInput;
 
+const publishedModule = {
+  published: true,
+  platform: "Module",
+} satisfies Prisma.CourseWhereInput;
+
 const courseDetailInclude = {
   category: true,
   modules: {
@@ -68,7 +73,7 @@ function toPublicCourse(course: CourseRecord): Course {
 export async function getPublishedCourses(): Promise<Course[]> {
   try {
     const courses = await prisma.course.findMany({
-      where: publishedCourse,
+      where: publishedModule,
       orderBy: [{ sortOrder: "asc" }, { title: "asc" }],
       include: courseDetailInclude,
     });
@@ -133,7 +138,7 @@ export async function getPublishedCourseCategories(): Promise<string[]> {
     const categories = await prisma.courseCategory.findMany({
       where: {
         courses: {
-          some: publishedCourse,
+          some: publishedModule,
         },
       },
       orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
@@ -155,7 +160,7 @@ export async function getPublishedCoursesByCategory(
   try {
     const courses = await prisma.course.findMany({
       where: {
-        ...publishedCourse,
+        ...publishedModule,
         category: {
           name: categoryName,
         },

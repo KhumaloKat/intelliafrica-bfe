@@ -88,7 +88,7 @@ export function CourseForm({
       </label>
       <label>
         Platform
-        <input name="platform" defaultValue={defaults.platform} placeholder="AWS, Azure, Google Cloud, AI, Data" />
+        <input name="platform" defaultValue={defaults.platform} placeholder="Energy, Buildings, or Farms" />
       </label>
       <label>
         Level

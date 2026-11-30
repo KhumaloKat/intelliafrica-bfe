@@ -1,11 +1,6 @@
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import type { Course } from "@/lib/data";
-import { AliCoursePaths } from "@/components/alibaba/AliCoursePaths";
-import { AwsCoursePaths } from "@/components/aws/AwsCoursePaths";
-import { AzureCoursePaths } from "@/components/azure/AzureCoursePaths";
-import { FinOpsCoursePaths } from "@/components/finops/FinOpsCoursePaths";
-import { GoogleCoursePaths } from "@/components/google/GoogleCoursePaths";
 import { CourseHero } from "@/components/courses/CourseHero";
 import { CourseOverview } from "@/components/courses/CourseOverview";
 import { LearningOutcomes } from "@/components/courses/LearningOutcomes";
@@ -36,21 +31,16 @@ export function CourseDetail({
           <div className="course-studio-grid">
             <div className="course-studio-main">
               <CourseOverview course={course} />
-              <GoogleCoursePaths slug={course.slug} />
-              <AzureCoursePaths slug={course.slug} />
-              <AwsCoursePaths slug={course.slug} />
-              <FinOpsCoursePaths slug={course.slug} />
-              <AliCoursePaths slug={course.slug} />
               <LearningOutcomes course={course} />
               <CourseCurriculum course={course} />
               {learningPaths.length > 0 ? (
                 <section className="course-section" aria-labelledby="paths-heading">
-                  <h2 id="paths-heading">Certificate training</h2>
-                  <p>This course appears in the following study routes.</p>
+                  <h2 id="paths-heading">Study routes</h2>
+                  <p>This course appears in the following programmes.</p>
                   <ul className="course-list">
                     {learningPaths.map((path) => (
                       <li key={path.slug}>
-                        <Link href={`/learning-paths#${path.slug}`}>{path.title}</Link>
+                        <Link href={`/programmes/${path.slug}`}>{path.title}</Link>
                       </li>
                     ))}
                   </ul>
@@ -95,8 +85,8 @@ export function CourseDetail({
                     </div>
                   ) : null}
                   <div>
-                    <dt>Certificate</dt>
-                    <dd>Does not award a vendor certification</dd>
+                    <dt>Award</dt>
+                    <dd>Confirmed when a class is scheduled</dd>
                   </div>
                 </dl>
               </div>

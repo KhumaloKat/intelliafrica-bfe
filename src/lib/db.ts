@@ -13,22 +13,32 @@ function readEnv(name: string) {
   return process.env[name];
 }
 
+function isLocalDatabaseHost(hostname: string) {
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
+}
+
 function connectionStringForPool(value: string | undefined) {
   if (!value) return value;
   const url = new URL(value);
-  url.searchParams.set("uselibpqcompat", "true");
-  url.searchParams.set("sslmode", "require");
+  if (isLocalDatabaseHost(url.hostname)) {
+    url.searchParams.set("sslmode", "disable");
+  } else {
+    url.searchParams.set("uselibpqcompat", "true");
+    url.searchParams.set("sslmode", "require");
+  }
   return url.toString();
 }
 
 function createPrisma() {
-  const connectionString = connectionStringForPool(readEnv("DATABASE_URL"));
+  const rawUrl = readEnv("DATABASE_URL");
+  const localDb = rawUrl ? isLocalDatabaseHost(new URL(rawUrl).hostname) : false;
+  const connectionString = connectionStringForPool(rawUrl);
   const pool =
     globalForPrisma.pool ??
     new Pool({
       connectionString,
       max: 1,
-      ssl: { rejectUnauthorized: false },
+      ssl: localDb ? false : { rejectUnauthorized: false },
     });
   pool.on("error", () => {
     // The hosted pooler closes idle sockets. The next query opens a new one.
