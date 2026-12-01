@@ -36,6 +36,9 @@ yarn-error.log*
 # local embedded PostgreSQL data
 .postgres/
 
+# consultant bill and drawing uploads
+/uploads/
+
 # typescript
 next-env.d.ts
 *.tsbuildinfo

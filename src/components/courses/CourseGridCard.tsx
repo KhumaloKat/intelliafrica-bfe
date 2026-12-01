@@ -1,4 +1,4 @@
-import { UiCard } from "@/components/ui/UiCard";
+import { CourseCaseCard } from "@/components/courses/CourseCaseCard";
 import type { Course } from "@/lib/data";
 
 type CourseGridCardProps = {
@@ -6,21 +6,26 @@ type CourseGridCardProps = {
 };
 
 export function CourseGridCard({ course }: CourseGridCardProps) {
+  const tags = [course.platform || "Module", course.level].filter(
+    (tag, index, list) => Boolean(tag) && list.indexOf(tag) === index,
+  );
+  const duration = course.durationLabel.trim();
+  const showDuration =
+    duration.length > 0 && !/confirmed|scheduled|tba|tbd/i.test(duration);
+  const quote = course.learningOutcomes[0];
+  const showQuote =
+    Boolean(quote) && quote.trim().toLowerCase() !== course.shortDescription.trim().toLowerCase();
+
   return (
-    <UiCard
+    <CourseCaseCard
+      href={`/courses/${course.slug}`}
       title={course.title}
       description={course.shortDescription}
       image={course.image}
-      imageAlt={`${course.title} — ${course.category}`}
-      badge={course.platform || course.category}
-      href={`/courses/${course.slug}`}
-      ctaLabel="View course"
-    >
-      <ul className="cloud-card-meta">
-        <li>{course.category}</li>
-        {course.level ? <li>{course.level}</li> : null}
-        {course.durationLabel ? <li>{course.durationLabel}</li> : null}
-      </ul>
-    </UiCard>
+      tags={tags}
+      kicker={course.category}
+      stat={showDuration ? duration : undefined}
+      quote={showQuote ? quote : undefined}
+    />
   );
 }

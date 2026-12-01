@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#f4f8f5"/>
+  <rect x="40" y="40" width="560" height="280" fill="#fff" stroke="#0f3d2e" stroke-width="3"/>
+  <text x="56" y="28" font-family="Segoe UI,sans-serif" font-size="14" fill="#0f3d2e">Midrand Civic Centre  ground floor schematic (not Revit)</text>
+  <rect x="60" y="70" width="240" height="140" fill="#e8f5ee" stroke="#1f8a4d"/>
+  <text x="72" y="94" font-size="13" fill="#0f3d2e">Offices</text>
+  <rect x="330" y="70" width="240" height="140" fill="#eef2f8" stroke="#345"/>
+  <text x="342" y="94" font-size="13" fill="#0f3d2e">Council chamber</text>
+  <rect x="60" y="230" width="160" height="70" fill="#f7eee0" stroke="#a36"/>
+  <text x="72" y="254" font-size="13">Plant</text>
+  <rect x="240" y="230" width="160" height="70" fill="#eee" stroke="#555"/>
+  <text x="252" y="254" font-size="13">LV / BMS</text>
+  <rect x="420" y="230" width="150" height="70" fill="#e8eefc" stroke="#246"/>
+  <text x="432" y="254" font-size="13">Entry hall</text>
+</svg>

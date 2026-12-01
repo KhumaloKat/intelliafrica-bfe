@@ -61,14 +61,11 @@ export function CourseCatalogue({
             building, farm, or energy training.
           </p>
         ) : (
-          <div className="row grid">
+          <div className="row grid case-card-grid">
             {visibleCourses.map((course, index) => (
-              <div className="col-lg-4 templatemo-item-col" key={course.slug}>
+              <div className="col-lg-6 templatemo-item-col" key={course.slug}>
                 <Reveal delay={Math.min(index, 8) * 40}>
-                  <div className="course-numbered">
-                    <span className="course-number">{index + 1}</span>
-                    <CourseGridCard course={course} />
-                  </div>
+                  <CourseGridCard course={course} />
                 </Reveal>
               </div>
             ))}

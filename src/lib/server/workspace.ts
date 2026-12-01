@@ -34,6 +34,7 @@ export function getProgrammePageData(slug: string) {
               slug: true,
               title: true,
               shortDescription: true,
+              image: true,
             },
           },
         },

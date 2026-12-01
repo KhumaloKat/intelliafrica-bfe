@@ -5,6 +5,7 @@ import {
   getStudentEnrollmentStats,
   getStudentEnrollments,
 } from "@/lib/server/enrollments";
+import { listProjects } from "@/lib/server/consultant";
 import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -27,9 +28,10 @@ export default async function StudentDashboardPage({
     select: { isEmailVerified: true, image: true },
   });
 
-  const [stats, enrollments] = await Promise.all([
+  const [stats, enrollments, projects] = await Promise.all([
     getStudentEnrollmentStats(userId),
     getStudentEnrollments(userId),
+    listProjects(userId),
   ]);
 
   return (
@@ -41,6 +43,17 @@ export default async function StudentDashboardPage({
       enrollments={enrollments}
       justEnrolled={enrolled === "1"}
       isEmailVerified={account?.isEmailVerified ?? false}
+      projects={projects.map((project) => ({
+        id: project.id,
+        title: project.title,
+        status: project.status,
+        domain: project.programme.slug,
+        programme: project.programme.shortName,
+        client: project.client.name,
+        stage: project.currentStage
+          ? `${project.currentStage.number} ${project.currentStage.title}`
+          : null,
+      }))}
     />
   );
 }

@@ -28,7 +28,7 @@ export function resolvePostLoginPath(
     return fallback;
   }
 
-  if (safe.startsWith("/student") && role !== "STUDENT") {
+  if ((safe.startsWith("/student") || safe.startsWith("/consultant")) && role !== "STUDENT") {
     return fallback;
   }
 

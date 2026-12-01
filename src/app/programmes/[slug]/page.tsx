@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CourseCaseCard } from "@/components/courses/CourseCaseCard";
 import { Footer } from "@/components/layout/Footer";
-import { site } from "@/lib/data";
+import { getProgramme } from "@/lib/data";
 import { getProgrammePageData } from "@/lib/server/workspace";
 
 type ProgrammePageProps = {
@@ -31,30 +32,39 @@ export default async function ProgrammePage({ params }: ProgrammePageProps) {
 
   const enrolSlug = programme.courses[0]?.slug;
   const moduleCount = programme.stages.reduce((sum, stage) => sum + stage.courses.length, 0);
+  const heroImage = getProgramme(programme.slug)?.heroImage;
 
   return (
     <>
-      <section className="ct-page-hero">
-        <div className="ct-wrap">
-          <p className="ct-kicker">
-            {programme.code} · {site.name}
-          </p>
-          <h1>{programme.title}</h1>
-          <p className="ct-lead">{programme.summary}</p>
-          <div className="ct-hero-actions">
-            {enrolSlug ? (
-              <Link className="ct-btn" href={`/programmes/${programme.slug}/enrol`}>
-                Request this programme
-              </Link>
-            ) : (
-              <Link className="ct-btn" href="/contact">
-                Enquire
-              </Link>
-            )}
-            <Link className="ct-btn ct-btn-ghost" href="/programmes">
-              All programmes
-            </Link>
+      <section className="ct-page-hero ct-programme-hero">
+        <div className="ct-wrap ct-programme-hero-grid">
+          <div className="ct-programme-hero-copy">
+            <nav className="ct-crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">›</span>
+              <Link href="/programmes">Programmes</Link>
+              <span aria-hidden="true">›</span>
+              <span>{programme.code}</span>
+            </nav>
+            <h1>{programme.title}</h1>
+            <p className="ct-lead">{programme.summary}</p>
+            <div className="ct-hero-actions">
+              {enrolSlug ? (
+                <Link className="ct-btn" href={`/programmes/${programme.slug}/enrol`}>
+                  Request this programme
+                </Link>
+              ) : (
+                <Link className="ct-btn" href="/contact">
+                  Enquire
+                </Link>
+              )}
+            </div>
           </div>
+          {heroImage ? (
+            <div className="ct-programme-hero-visual">
+              <img src={heroImage} alt={`${programme.title} overview`} />
+            </div>
+          ) : null}
         </div>
       </section>
       <section className="ct-section">
@@ -85,12 +95,16 @@ export default async function ProgrammePage({ params }: ProgrammePageProps) {
             </p>
             <h2>{stage.title}</h2>
             <p className="ct-lead">{stage.summary}</p>
-            <div className="ct-module-list">
+            <div className="case-card-grid case-card-grid--programme">
               {stage.courses.map((course) => (
-                <Link href={`/courses/${course.slug}`} key={course.slug}>
-                  <strong>{course.title}</strong>
-                  <span>{course.shortDescription}</span>
-                </Link>
+                <CourseCaseCard
+                  key={course.slug}
+                  href={`/courses/${course.slug}`}
+                  title={course.title}
+                  description={course.shortDescription}
+                  image={course.image}
+                  tags={["Module", stage.title]}
+                />
               ))}
             </div>
           </div>

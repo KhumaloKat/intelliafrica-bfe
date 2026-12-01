@@ -33,7 +33,12 @@ export function PublicHeader({ user }: { user: HeaderUser }) {
           </nav>
           <div>
             {user?.role === "ADMIN" ? <Link href="/admin/dashboard">Admin</Link> : null}
-            {user?.role === "STUDENT" ? <Link href="/student/dashboard">Dashboard</Link> : null}
+            {user?.role === "STUDENT" ? (
+              <>
+                <Link href="/consultant">Workspace</Link>
+                <Link href="/student/dashboard">Lessons</Link>
+              </>
+            ) : null}
             {user ? (
               <form action={logoutAction}>
                 <button type="submit">Logout</button>

@@ -28,6 +28,9 @@ export async function getAdminDashboardData() {
     trainingQuoted,
     trainingApproved,
     trainingRejected,
+    clientCount,
+    projectCount,
+    handoverProjects,
   ] = await Promise.all([
     prisma.user.count({ where: { role: "STUDENT" } }),
     prisma.course.count(),
@@ -64,6 +67,9 @@ export async function getAdminDashboardData() {
       where: { status: { in: ["APPROVED", "APPROVED_PENDING_ACCOUNT"] } },
     }),
     prisma.enrollmentRequest.count({ where: { status: "REJECTED" } }),
+    prisma.client.count(),
+    prisma.project.count(),
+    prisma.project.count({ where: { status: "HANDOVER" } }),
   ]);
 
   return {
@@ -82,6 +88,9 @@ export async function getAdminDashboardData() {
       trainingRequestsQuoted: trainingQuoted,
       trainingRequestsApproved: trainingApproved,
       trainingRequestsRejected: trainingRejected,
+      clientCount,
+      projectCount,
+      handoverProjects,
     },
     recentEnrollments,
     recentMessages,
@@ -322,8 +331,53 @@ export async function getAdminMessage(id: string) {
 export async function getAdminCourseOptions() {
   return prisma.course.findMany({
     orderBy: { title: "asc" },
-    select: { id: true, title: true },
+    select: { id: true, title: true, published: true },
   });
+}
+
+export async function getAdminStudentOptions() {
+  return prisma.user.findMany({
+    where: { role: "STUDENT" },
+    orderBy: { name: "asc" },
+    select: { id: true, name: true, email: true },
+  });
+}
+
+export async function listAdminWorkspace() {
+  const [programmes, clients, projects] = await Promise.all([
+    prisma.course.findMany({
+      where: { programmeId: { not: null }, platform: "Programme" },
+      orderBy: { title: "asc" },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        published: true,
+        programme: { select: { slug: true, code: true } },
+        _count: { select: { modules: true, enrollments: true } },
+      },
+    }),
+    prisma.client.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 80,
+      include: {
+        owner: { select: { id: true, name: true, email: true } },
+        _count: { select: { projects: true } },
+      },
+    }),
+    prisma.project.findMany({
+      orderBy: { updatedAt: "desc" },
+      take: 80,
+      include: {
+        owner: { select: { id: true, name: true, email: true } },
+        client: { select: { name: true, organization: true } },
+        programme: { select: { slug: true, shortName: true } },
+        currentStage: { select: { number: true, title: true } },
+        _count: { select: { files: true } },
+      },
+    }),
+  ]);
+  return { programmes, clients, projects };
 }
 
 const enrollmentRequestInclude = {

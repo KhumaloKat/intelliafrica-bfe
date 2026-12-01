@@ -9,6 +9,7 @@ import { site } from "@/lib/data";
 const NAV = [
   { href: "/admin/dashboard", label: "Dashboard", icon: "fa-th-large" },
   { href: "/admin/courses", label: "Courses", icon: "fa-graduation-cap" },
+  { href: "/admin/workspace", label: "Workspace", icon: "fa-briefcase" },
   { href: "/admin/learning-paths", label: "Learning paths", icon: "fa-road" },
   { href: "/admin/students", label: "Students", icon: "fa-users" },
   { href: "/admin/enrollments", label: "Enrollments", icon: "fa-id-card" },

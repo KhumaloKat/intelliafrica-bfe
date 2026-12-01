@@ -41,6 +41,8 @@ export type Programme = {
   short: string;
   title: string;
   summary: string;
+  image: string;
+  heroImage: string;
   stages: ProgrammeStage[];
 };
 
@@ -50,6 +52,8 @@ export const programmes: Programme[] = [
     code: "EMS",
     short: "Energy",
     title: "Energy management systems",
+    image: "/images/courses/programme-energy.jpg",
+    heroImage: "/images/programmes/hero-energy.jpg",
     summary:
       "Take a facility from a utility-bill audit through baseline analysis, solution design, and a client recommendation pack.",
     stages: [
@@ -80,6 +84,8 @@ export const programmes: Programme[] = [
     code: "BMS",
     short: "Buildings",
     title: "Building management systems",
+    image: "/images/courses/programme-buildings.jpg",
+    heroImage: "/images/programmes/hero-buildings.jpg",
     summary:
       "Survey a building, design MEP and BMS, prove controls, and hand over a commissioned pack.",
     stages: [
@@ -110,6 +116,8 @@ export const programmes: Programme[] = [
     code: "FMS",
     short: "Farms",
     title: "Farm management systems",
+    image: "/images/courses/programme-farms.jpg",
+    heroImage: "/images/programmes/hero-farms.jpg",
     summary:
       "Capture the farm brief, assess production, design precision systems, and agree a phased roadmap.",
     stages: [

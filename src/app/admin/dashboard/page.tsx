@@ -82,6 +82,20 @@ export default async function AdminDashboardPage() {
       icon: "fa-clipboard",
       href: "/admin/enrollment-requests",
     },
+    {
+      label: "Clients",
+      value: stats.clientCount,
+      hint: "Student-owned sites",
+      icon: "fa-building",
+      href: "/admin/workspace",
+    },
+    {
+      label: "Projects",
+      value: stats.projectCount,
+      hint: `${stats.handoverProjects} at handover`,
+      icon: "fa-briefcase",
+      href: "/admin/workspace",
+    },
   ];
 
   return (
@@ -91,7 +105,7 @@ export default async function AdminDashboardPage() {
           <h1>
             {greeting(now)}, {firstName}
           </h1>
-          <p>See what is happening across training, enrollments, and messages.</p>
+          <p>See training, enrollments, consultant jobs, and messages.</p>
         </div>
         <div className="admin-dash-pills">
           <span>

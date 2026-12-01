@@ -1,9 +1,14 @@
 import Link from "next/link";
 import type { EnrollmentStatus } from "@prisma/client";
 import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
-import { setEnrollmentStatus } from "@/lib/admin/enrollment-actions";
+import { AdminForm } from "@/components/admin/AdminForm";
+import { enrolStudentAction, setEnrollmentStatus } from "@/lib/admin/enrollment-actions";
 import { formatAdminDate } from "@/lib/admin/format";
-import { getAdminCourseOptions, listAdminEnrollments } from "@/lib/server/admin";
+import {
+  getAdminCourseOptions,
+  getAdminStudentOptions,
+  listAdminEnrollments,
+} from "@/lib/server/admin";
 
 export default async function AdminEnrollmentsPage({
   searchParams,
@@ -17,8 +22,9 @@ export default async function AdminEnrollmentsPage({
     params.status === "CANCELLED"
       ? (params.status as EnrollmentStatus)
       : "";
-  const [courses, enrollments] = await Promise.all([
+  const [courses, students, enrollments] = await Promise.all([
     getAdminCourseOptions(),
+    getAdminStudentOptions(),
     listAdminEnrollments({
       q: params.q?.trim(),
       courseId: params.courseId || undefined,
@@ -54,6 +60,42 @@ export default async function AdminEnrollmentsPage({
           Filter
         </button>
       </form>
+      <section className="admin-card">
+        <h2>Enrol a student</h2>
+        <p className="admin-muted">
+          Staff can grant course access without a public request. Contact messages stay in
+          Messages.
+        </p>
+        <AdminForm action={enrolStudentAction} submitLabel="Enrol">
+          <label>
+            Student
+            <select name="userId" required defaultValue="">
+              <option value="" disabled>
+                Choose student
+              </option>
+              {students.map((student) => (
+                <option key={student.id} value={student.id}>
+                  {student.name} ({student.email})
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Course
+            <select name="courseId" required defaultValue="">
+              <option value="" disabled>
+                Choose course
+              </option>
+              {courses.map((course) => (
+                <option key={course.id} value={course.id}>
+                  {course.title}
+                  {course.published ? "" : " (draft)"}
+                </option>
+              ))}
+            </select>
+          </label>
+        </AdminForm>
+      </section>
       <div className="admin-table-wrap admin-card">
         <table className="admin-table">
           <thead>

@@ -1,7 +1,5 @@
 import { PrismaClient } from "@prisma/client";
 
-const IMAGE = "/intelliafrica-logo.png";
-
 type ModuleSeed = {
   slug: string;
   title: string;
@@ -10,7 +8,13 @@ type ModuleSeed = {
   stage: string;
 };
 
-const MODULES: ModuleSeed[] = [
+const PROGRAMME_IMAGES: Record<ModuleSeed["programme"], string> = {
+  energy: "/images/courses/programme-energy.jpg",
+  buildings: "/images/courses/programme-buildings.jpg",
+  farms: "/images/courses/programme-farms.jpg",
+};
+
+export const MODULES: ModuleSeed[] = [
   {
     slug: "introduction-to-energy-management-systems",
     title: "Introduction to Energy Management Systems",
@@ -491,6 +495,7 @@ async function upsertCourse(
     platform: "Module" | "Programme";
     sortOrder: number;
     moduleTitles: string[];
+    image: string;
   },
 ) {
   const course = await prisma.course.upsert({
@@ -501,7 +506,7 @@ async function upsertCourse(
       shortDescription: input.outcome,
       description: input.outcome,
       overview: input.overview,
-      image: IMAGE,
+      image: input.image,
       categoryId: input.categoryId,
       programmeId: input.programmeId,
       programmeStageId: input.programmeStageId,
@@ -520,7 +525,7 @@ async function upsertCourse(
       shortDescription: input.outcome,
       description: input.outcome,
       overview: input.overview,
-      image: IMAGE,
+      image: input.image,
       categoryId: input.categoryId,
       programmeId: input.programmeId,
       programmeStageId: input.programmeStageId,
@@ -537,14 +542,29 @@ async function upsertCourse(
   });
 
   if (input.moduleTitles.length > 0) {
-    await prisma.module.deleteMany({ where: { courseId: course.id } });
-    await prisma.module.createMany({
-      data: input.moduleTitles.map((title, index) => ({
-        courseId: course.id,
-        title,
-        sortOrder: index + 1,
-      })),
+    const existing = await prisma.module.findMany({
+      where: { courseId: course.id },
+      select: { id: true, title: true },
     });
+    const byTitle = new Map(existing.map((row) => [row.title, row]));
+    for (const [index, title] of input.moduleTitles.entries()) {
+      const found = byTitle.get(title);
+      if (found) {
+        await prisma.module.update({
+          where: { id: found.id },
+          data: { sortOrder: index + 1 },
+        });
+        byTitle.delete(title);
+      } else {
+        await prisma.module.create({
+          data: {
+            courseId: course.id,
+            title,
+            sortOrder: index + 1,
+          },
+        });
+      }
+    }
   }
 
   return course;
@@ -579,6 +599,7 @@ export async function seedBfeModules(prisma: PrismaClient) {
       platform: "Programme",
       sortOrder: programme.sortOrder,
       moduleTitles,
+      image: PROGRAMME_IMAGES[item.programme],
     });
   }
 
@@ -602,6 +623,7 @@ export async function seedBfeModules(prisma: PrismaClient) {
       platform: "Module",
       sortOrder: programme.sortOrder * 100 + counts[item.programme],
       moduleTitles: [],
+      image: `/images/courses/${item.slug}.jpg`,
     });
   }
 

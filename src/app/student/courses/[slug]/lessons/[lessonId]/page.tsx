@@ -81,9 +81,9 @@ export default async function StudentLessonPage({
                     pdfUrl={view.lesson.pdfUrl}
                     pageCount={view.lesson.pdfPageCount}
                   />
-                ) : (
+                ) : view.lesson.videoUrl ? (
                   <LessonVideo videoUrl={view.lesson.videoUrl} />
-                )}
+                ) : null}
                 <LessonContent
                   description={view.lesson.description}
                   content={view.lesson.content}

@@ -9,7 +9,7 @@
   width: 260px;
   flex-shrink: 0;
   background: #101820;
-  border-right: 1px solid rgba(18, 103, 229, 0.18);
+  border-right: 1px solid rgba(45, 154, 90, 0.18);
   padding: 24px 18px;
   position: sticky;
   top: 0;
@@ -45,8 +45,8 @@
 
 .admin-sidebar nav a.is-active,
 .admin-sidebar nav a:hover {
-  background: rgba(18, 103, 229, 0.14);
-  color: #1267e5;
+  background: rgba(45, 154, 90, 0.14);
+  color: #1f8a4d;
 }
 
 .admin-frame {
@@ -124,7 +124,7 @@
 }
 
 .admin-role {
-  color: #1267e5 !important;
+  color: #1f8a4d !important;
   font-weight: 700;
 }
 
@@ -251,8 +251,8 @@
 .admin-badge-yes,
 .admin-badge-active,
 .admin-badge-new {
-  background: rgba(18, 103, 229, 0.18);
-  color: #1267e5;
+  background: rgba(45, 154, 90, 0.18);
+  color: #1f8a4d;
 }
 
 .admin-badge-no,
@@ -289,7 +289,7 @@
 }
 
 .admin-btn {
-  background: #1267e5;
+  background: #1f8a4d;
   color: #0d141c;
 }
 
@@ -478,13 +478,13 @@
 }
 
 .admin-row-new td {
-  background: rgba(18, 103, 229, 0.08);
+  background: rgba(45, 154, 90, 0.08);
 }
 
 .admin-stat a {
   display: inline-block;
   margin-top: 8px;
-  color: var(--brand-primary, #1267e5);
+  color: var(--brand-primary, #1f8a4d);
   font-size: 13px;
 }
 
@@ -834,7 +834,7 @@
 }
 
 .admin-funnel-track .is-orange {
-  background: #1267e5;
+  background: #1f8a4d;
 }
 
 .admin-funnel-track .is-green {

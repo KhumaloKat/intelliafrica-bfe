@@ -35,7 +35,7 @@ export default async function CoursesPage({
           </div>
         </div>
       </section>
-      <section className="meetings-page" id="course-catalogue">
+      <section className="meetings-page meetings-page--catalogue" id="course-catalogue">
         <div className="container">
           <div className="row">
             <CourseCatalogue courses={courses} initialQuery={params.q ?? ""} />

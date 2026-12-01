@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Course } from "@/lib/courses";
+import { BusinessProfile } from "@/components/home/BusinessProfile";
 import { programmes, site } from "@/lib/data";
 
 type LandingProps = { courses: Course[] };
@@ -56,6 +57,7 @@ export function Landing({ courses }: LandingProps) {
           <div className="ct-tech">
             {programmes.map((programme) => (
               <Link className="ct-card" href={`/programmes/${programme.slug}`} key={programme.slug}>
+                <img src={programme.image} alt="" />
                 <div>
                   <p className="ct-kicker">{programme.code}</p>
                   <h3>{programme.title}</h3>
@@ -67,6 +69,8 @@ export function Landing({ courses }: LandingProps) {
           </div>
         </div>
       </section>
+
+      <BusinessProfile />
 
       {preview.length > 0 ? (
         <section className="ct-section ct-band">

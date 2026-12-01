@@ -4,6 +4,16 @@ import { EnrollmentCourseCard } from "@/components/student/EnrollmentCourseCard"
 import { ProfilePhotoField } from "@/components/student/ProfilePhotoField";
 import type { StudentEnrollmentRecord } from "@/lib/server/enrollments";
 
+type StudentProjectSummary = {
+  id: string;
+  title: string;
+  status: string;
+  domain: string;
+  programme: string;
+  client: string;
+  stage: string | null;
+};
+
 type StudentDashboardProps = {
   name: string;
   email: string;
@@ -16,6 +26,7 @@ type StudentDashboardProps = {
   enrollments: StudentEnrollmentRecord[];
   justEnrolled: boolean;
   isEmailVerified: boolean;
+  projects: StudentProjectSummary[];
 };
 
 export function StudentDashboard({
@@ -26,10 +37,11 @@ export function StudentDashboard({
   enrollments,
   justEnrolled,
   isEmailVerified,
+  projects,
 }: StudentDashboardProps) {
   return (
     <>
-      <section className="heading-page header-text" id="top">
+      <section className="heading-page header-text student-dashboard-heading" id="top">
         <div className="container">
           <div className="row">
             <div className="col-lg-12">
@@ -64,6 +76,27 @@ export function StudentDashboard({
                   </p>
                 </div>
                 <ProfilePhotoField image={image} name={name} />
+                <p>
+                  <Link href="/consultant">Open consultant workspace</Link>
+                </p>
+                {projects.length > 0 ? (
+                  <div className="student-project-list">
+                    <h4>Client projects</h4>
+                    <ul>
+                      {projects.map((project) => (
+                        <li key={project.id}>
+                          <Link href={`/consultant/${project.domain}/projects/${project.id}`}>
+                            {project.title}
+                          </Link>
+                          <span>
+                            {project.client} · {project.programme}
+                            {project.stage ? ` · ${project.stage}` : ""} · {project.status}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
                 <div className="enrollment-stats">
                   <p>
                     <strong>Total enrolled courses:</strong> {stats.total}

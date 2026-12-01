@@ -6,7 +6,7 @@ const { auth } = NextAuth(authConfig);
 
 export default auth((req) => {
   const { pathname } = req.nextUrl;
-  const isStudentArea = pathname.startsWith("/student");
+  const isStudentArea = pathname.startsWith("/student") || pathname.startsWith("/consultant");
   const isAdminArea = pathname.startsWith("/admin");
 
   if (!isStudentArea && !isAdminArea) {
@@ -33,5 +33,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/student/:path*", "/admin/:path*"],
+  matcher: ["/student/:path*", "/admin/:path*", "/consultant", "/consultant/:path*"],
 };

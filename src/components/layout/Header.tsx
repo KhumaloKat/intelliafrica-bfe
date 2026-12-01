@@ -116,6 +116,7 @@ export function Header({ user }: { user: HeaderUser }) {
   const currentCourseSlug = courseMatch?.[1];
 
   const lmsItems: NavItem[] = [
+    { label: "Workspace", href: "/consultant" },
     { label: "Dashboard", href: "/student/dashboard" },
     { label: "My Courses", href: "/student/dashboard#my-courses" },
     ...(currentCourseSlug

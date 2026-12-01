@@ -14,9 +14,10 @@ export function SiteChrome({
 }) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
+  const consultant = pathname.startsWith("/consultant");
   const studentLms = user?.role === "STUDENT" && pathname.startsWith("/student");
 
-  if (isAdmin) {
+  if (isAdmin || consultant) {
     return (<><ThemeSync />{children}</>);
   }
 

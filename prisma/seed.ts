@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { seedCatalogueCourses } from "./seed-catalogue";
 import { seedProgrammes } from "./seed-programmes";
 import { seedBfeModules } from "./seed-bfe-modules";
+import { seedBfeLessons } from "./seed-bfe-lessons";
 import { seedTeamMembers } from "./seed-team";
 import { seedStudents } from "./seed-students";
 
@@ -12,6 +13,7 @@ async function main() {
   await seedCatalogueCourses(prisma);
   await seedProgrammes(prisma);
   await seedBfeModules(prisma);
+  await seedBfeLessons(prisma);
 
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD;

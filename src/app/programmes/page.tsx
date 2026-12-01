@@ -30,6 +30,7 @@ export default function ProgrammesPage() {
                 href={`/programmes/${programme.slug}`}
                 key={programme.slug}
               >
+                <img src={programme.image} alt="" />
                 <div>
                   <p className="ct-kicker">{programme.code}</p>
                   <h3>{programme.title}</h3>
