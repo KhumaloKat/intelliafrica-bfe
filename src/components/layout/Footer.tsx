@@ -23,6 +23,7 @@ export function Footer() {
         <div>
           <h4>Academy</h4>
           <Link href="/courses">Courses</Link>
+          <Link href="/consulting">Consulting</Link>
           <Link href="/about">About</Link>
           <Link href="/team">Team</Link>
         </div>

@@ -28,6 +28,7 @@ export function PublicHeader({ user }: { user: HeaderUser }) {
         <div className="ct-wrap">
           <nav aria-label="Utility">
             <Link href="/programmes">Programmes</Link>
+            <Link href="/consulting">Consulting</Link>
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
           </nav>
@@ -99,6 +100,11 @@ export function PublicHeader({ user }: { user: HeaderUser }) {
               <li>
                 <Link href="/courses" onClick={close}>
                   Courses
+                </Link>
+              </li>
+              <li>
+                <Link href="/consulting" onClick={close}>
+                  Consulting
                 </Link>
               </li>
               <li>

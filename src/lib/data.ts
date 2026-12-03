@@ -24,6 +24,7 @@ export const enquirySubjects = [
   "Energy management",
   "Building management",
   "Farm management",
+  "Consulting enquiry",
   "Course enquiry",
   "Corporate training",
   "General enquiry",

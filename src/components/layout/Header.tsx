@@ -26,6 +26,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Programmes", href: "/programmes" },
   { label: "Courses", href: "/courses" },
+  { label: "Consulting", href: "/consulting" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -154,6 +155,9 @@ export function Header({ user }: { user: HeaderUser }) {
     }
     if (item.href === "/programmes" || item.label === "Programmes") {
       return pathname.startsWith("/programmes");
+    }
+    if (item.href === "/consulting" || item.label === "Consulting") {
+      return pathname.startsWith("/consulting");
     }
     if (
       (item.href === "/about" || item.label === "About") &&
