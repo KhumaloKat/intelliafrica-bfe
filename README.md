@@ -38,7 +38,7 @@ Copy `.env.example` to `.env` and set at least:
 | `AUTH_TRUST_HOST` | `true` |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Optional; creates an admin user on seed |
 | `RESEND_API_KEY` | Sends every site email |
-| `RESEND_FROM` | Verified sender, for example `IntelliAfrica <noreply@your-domain>` |
+| `RESEND_FROM` | `IntelliAfrica Academy <noreply@intelli-africa.com>` (verified root domain; do not use a subdomain in From) |
 | `CONTACT_TO_EMAIL` | Inbox for contact forms and training-request alerts |
 
 Generate `AUTH_SECRET` (PowerShell):

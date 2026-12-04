@@ -4,7 +4,8 @@ import { Resend } from "resend";
 
 export type ResendSendResult = { ok: true } | { ok: false; reason: string };
 
-const DEFAULT_FROM = "IntelliAfrica Academy <onboarding@resend.dev>";
+const VERIFIED_MAIL_DOMAIN = "intelli-africa.com";
+const DEFAULT_FROM = `IntelliAfrica Academy <noreply@${VERIFIED_MAIL_DOMAIN}>`;
 
 function cleanEnv(value: string | undefined) {
   return (value ?? "").trim().replace(/^['"]+|['"]+$/g, "").trim();
@@ -20,15 +21,22 @@ function firstEnv(...keys: string[]) {
   return "";
 }
 
+function extractEmail(from: string) {
+  const angled = from.match(/<([^>]+)>/);
+  return (angled?.[1] ?? from).trim();
+}
+
+function mailDomain(email: string) {
+  return email.split("@").at(-1)?.replace(/>/g, "").trim().toLowerCase() ?? "";
+}
+
 function normalizeFrom(from: string) {
   if (!from) {
     return DEFAULT_FROM;
   }
-  if (from.includes("<") && from.includes("@") && from.includes(">")) {
-    return from;
-  }
-  if (from.includes("@")) {
-    return `IntelliAfrica Academy <${from}>`;
+  const email = extractEmail(from);
+  if (mailDomain(email) === VERIFIED_MAIL_DOMAIN) {
+    return from.includes("<") ? from : `IntelliAfrica Academy <${email}>`;
   }
   return DEFAULT_FROM;
 }
@@ -282,7 +290,7 @@ export async function sendQuoteEmail({
 function publicResendReason(message: string) {
   const text = message.trim();
   if (/not verified/i.test(text) || /testing emails/i.test(text)) {
-    return "Resend rejected the From address. Use a sender on a domain verified in Resend, not Gmail or the unverified site domain.";
+    return "Resend rejected the From address. Send from an address at intelli-africa.com (for example noreply@intelli-africa.com), not a subdomain or Gmail.";
   }
   return text || "Could not send the email.";
 }
