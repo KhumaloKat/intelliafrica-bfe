@@ -83,18 +83,21 @@ export function PublicHeader({ user }: { user: HeaderUser }) {
                 </div>
               </li>
               <li>
-                <Link href="/programmes/energy" onClick={close}>
-                  Energy
+                <Link className="ct-nav-stack" href="/programmes/energy" onClick={close}>
+                  <span>Energy</span>
+                  <small>management</small>
                 </Link>
               </li>
               <li>
-                <Link href="/programmes/buildings" onClick={close}>
-                  Buildings
+                <Link className="ct-nav-stack" href="/programmes/buildings" onClick={close}>
+                  <span>Building</span>
+                  <small>management</small>
                 </Link>
               </li>
               <li>
-                <Link href="/programmes/farms" onClick={close}>
-                  Farms
+                <Link className="ct-nav-stack" href="/programmes/farms" onClick={close}>
+                  <span>Farm</span>
+                  <small>management</small>
                 </Link>
               </li>
               <li>

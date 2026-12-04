@@ -34,6 +34,27 @@ export function Landing({ courses }: LandingProps) {
                     </Link>
                   </div>
                 </div>
+                <div
+                  className="ct-orbits ct-offer-marks"
+                  role="img"
+                  aria-label="Building, farm, and energy management"
+                >
+                  <img
+                    className="ct-offer is-fms"
+                    src="/images/areas/offer-fms.png?v=2"
+                    alt=""
+                  />
+                  <img
+                    className="ct-offer is-bms"
+                    src="/images/areas/offer-bms.png?v=2"
+                    alt=""
+                  />
+                  <img
+                    className="ct-offer is-ems"
+                    src="/images/areas/offer-ems.png?v=2"
+                    alt=""
+                  />
+                </div>
               </div>
             </div>
           </div>

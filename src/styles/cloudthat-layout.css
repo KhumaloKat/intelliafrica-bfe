@@ -83,7 +83,7 @@
 }
 
 .ct-bar .ct-wrap {
-  min-height: 72px;
+  min-height: 80px;
   gap: 20px;
 }
 
@@ -131,6 +131,23 @@
   color: inherit;
   font-weight: 600;
   text-decoration: none;
+}
+
+.ct-menu li > a.ct-nav-stack {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 10px;
+  line-height: 1.15;
+}
+
+.ct-menu li > a.ct-nav-stack small {
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  opacity: 0.7;
 }
 
 .ct-drop {
@@ -342,6 +359,44 @@
 .ct-orbits-clear .ct-blob.y { width: 78px; height: 78px; top: 0; left: 0; }
 .ct-orbits-clear .ct-blob.r { width: 64px; height: 64px; top: 10px; right: 0; left: auto; }
 .ct-orbits-clear .ct-blob.b { width: 56px; height: 56px; top: auto; bottom: 4px; left: 4px; }
+
+.ct-offer-marks {
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  height: auto;
+  min-height: 0;
+  margin-inline: auto;
+}
+
+.ct-hero .ct-offer-marks img.ct-offer {
+  position: absolute;
+  width: 52%;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  filter: brightness(1.55) saturate(0.8);
+}
+
+.ct-offer-marks .is-fms {
+  top: 16%;
+  left: 0;
+  z-index: 1;
+}
+
+.ct-offer-marks .is-bms {
+  top: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.ct-offer-marks .is-ems {
+  right: 8%;
+  bottom: 0;
+  left: auto;
+  z-index: 3;
+}
 
 @media (max-width: 520px) {
   .ct-orbits-clear { width: min(100%, 340px); aspect-ratio: 340 / 300; }
@@ -994,7 +1049,8 @@
 }
 
 @media (max-width: 991px) {
-  .ct-hero .ct-orbits { display: none; }
+  .ct-hero .ct-orbits:not(.ct-offer-marks) { display: none; }
+  .ct-hero .ct-offer-marks { width: min(72vw, 300px); }
   .ct-burger { display: inline-flex; }
   .ct-menu {
     display: none;
