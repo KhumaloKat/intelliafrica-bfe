@@ -929,6 +929,16 @@ html {
   color: var(--text-primary);
 }
 
+.ia-site .training-request-success {
+  background: #f3faf6;
+  border-left-color: var(--ia-accent);
+}
+
+.ia-site .training-request-success h3,
+.ia-site .training-request-success p {
+  color: #0b241c !important;
+}
+
 .ia-site .main-button-red button {
   background: var(--ia-accent) !important;
   color: var(--ia-on-accent) !important;

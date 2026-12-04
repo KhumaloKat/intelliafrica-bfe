@@ -1099,6 +1099,23 @@
   background: #f4f4f4;
   padding: 24px;
   border-left: 4px solid #166b3a;
+  color: #0b241c;
+}
+
+.training-request-success h3,
+.training-request-success p {
+  color: #0b241c;
+}
+
+.training-request-success h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.training-request-success p {
+  margin: 0;
+  opacity: 1;
 }
 
 .hp-field {
