@@ -4,11 +4,12 @@ import bcrypt from "bcryptjs";
 import { authConfig } from "@/auth.config";
 import { findActiveToken, secretsMatch } from "@/lib/auth/otp";
 import { loginSchema } from "@/lib/auth/schemas";
+import { getAuthSecret } from "@/lib/auth/secret";
 import { prisma } from "@/lib/db";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
-  secret: process.env["AUTH_SECRET"],
+  secret: getAuthSecret() || undefined,
   providers: [
     Credentials({
       credentials: {

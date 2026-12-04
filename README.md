@@ -94,9 +94,9 @@ Open [http://localhost:3000](http://localhost:3000).
 1. Import the GitHub repo into [Vercel](https://vercel.com).
 2. Set environment variables for **Production** (and Preview if needed):
    - `DATABASE_URL` — Prisma Postgres (or other hosted Postgres) with `sslmode=require`
-   - `AUTH_SECRET`
+   - `AUTH_SECRET` — required; without it login returns a JSON configuration error
    - `AUTH_TRUST_HOST=true`
-   - `AUTH_URL` — `https://your-project.vercel.app` (or your custom domain)
+   - `AUTH_URL` — `https://bfe.intelli-africa.com` (the subdomain you open in the browser, not the apex domain)
    - `RESEND_API_KEY`, `RESEND_FROM`, and `CONTACT_TO_EMAIL`
 3. Deploy. The build generates the Prisma client, runs migrations when `DATABASE_URL` is set, then builds Next.js. An empty `DATABASE_URL` still compiles, but the live site cannot reach Postgres until that variable has the hosted connection string.
 4. Seed production **once** from your machine (do not seed on every deploy):

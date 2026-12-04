@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import NextAuth from "next-auth";
 import { authConfig } from "@/auth.config";
+import { getAuthSecret } from "@/lib/auth/secret";
 
-const { auth } = NextAuth(authConfig);
+const { auth } = NextAuth({
+  ...authConfig,
+  secret: getAuthSecret() || "missing-auth-secret",
+});
 
 export default auth((req) => {
   const { pathname } = req.nextUrl;

@@ -47,13 +47,23 @@ export async function POST(request: Request) {
     await signIn("credentials", {
       email,
       password: parsed.data.password,
-      redirectTo: destination,
+      redirect: false,
     });
   } catch (error) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "digest" in error &&
+      typeof error.digest === "string" &&
+      error.digest.startsWith("NEXT_REDIRECT")
+    ) {
+      throw error;
+    }
     if (error instanceof AuthError) {
       redirect("/login?error=1");
     }
-    throw error;
+    console.error("[login]", error);
+    redirect("/login?error=1");
   }
 
   redirect(destination);

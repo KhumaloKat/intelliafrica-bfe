@@ -1,8 +1,9 @@
 import type { NextAuthConfig } from "next-auth";
+import { getAuthSecret } from "@/lib/auth/secret";
 
 export const authConfig = {
   trustHost: true,
-  secret: process.env["AUTH_SECRET"],
+  secret: getAuthSecret() || undefined,
   session: { strategy: "jwt" },
   pages: {
     signIn: "/login",
