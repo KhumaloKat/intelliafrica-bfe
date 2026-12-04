@@ -1049,8 +1049,8 @@
 }
 
 @media (max-width: 991px) {
-  .ct-hero .ct-orbits:not(.ct-offer-marks) { display: none; }
-  .ct-hero .ct-offer-marks { width: min(72vw, 300px); }
+  .ct-hero .ct-orbits,
+  .ct-hero .ct-offer-marks { display: none; }
   .ct-burger { display: inline-flex; }
   .ct-menu {
     display: none;

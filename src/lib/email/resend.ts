@@ -4,17 +4,26 @@ import { Resend } from "resend";
 
 export type ResendSendResult = { ok: true } | { ok: false; reason: string };
 
+const DEFAULT_FROM = "IntelliAfrica Academy <onboarding@resend.dev>";
+
 function getResendConfig() {
+  const apiKey = process.env.RESEND_API_KEY?.trim() ?? "";
+  const from =
+    process.env.RESEND_FROM?.trim() ||
+    process.env.EMAIL_FROM?.trim() ||
+    (apiKey ? DEFAULT_FROM : "");
   return {
-    apiKey: process.env.RESEND_API_KEY?.trim() ?? "",
-    from: process.env.RESEND_FROM?.trim() ?? "",
-    to: process.env.CONTACT_TO_EMAIL?.trim() ?? "",
+    apiKey,
+    from,
+    to:
+      process.env.CONTACT_TO_EMAIL?.trim() ||
+      process.env.CONTACT_EMAIL?.trim() ||
+      "",
   };
 }
 
 export function isResendConfigured() {
-  const { apiKey, from } = getResendConfig();
-  return Boolean(apiKey && from);
+  return Boolean(getResendConfig().apiKey);
 }
 
 export function isOtpEmailConfigured() {
@@ -40,8 +49,8 @@ async function sendMail({
   replyTo?: string;
 }): Promise<ResendSendResult> {
   const { apiKey, from } = getResendConfig();
-  if (!apiKey || !from) {
-    return { ok: false, reason: "Set RESEND_API_KEY and RESEND_FROM." };
+  if (!apiKey) {
+    return { ok: false, reason: "Email sending is not configured on this server." };
   }
   if (!to) {
     return { ok: false, reason: "No recipient address is set." };
@@ -50,9 +59,9 @@ async function sendMail({
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from,
-      to,
-      replyTo,
+      from: from || DEFAULT_FROM,
+      to: [to],
+      ...(replyTo ? { replyTo } : {}),
       subject,
       text,
       html,

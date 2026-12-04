@@ -15,10 +15,12 @@ export function VerifyEmailForm({
   email,
   callbackUrl,
   mailFailed,
+  devOtp,
 }: {
   email: string;
   callbackUrl?: string;
   mailFailed?: boolean;
+  devOtp?: string;
 }) {
   const [verifyState, verifyAction, verifying] = useActionState(verifyEmailAction, initial);
   const [resendState, resendAction, resending] = useActionState(
@@ -38,10 +40,17 @@ export function VerifyEmailForm({
               in your inbox. The code is created when you register, sign in
               before verifying, or tap Resend.
             </p>
-            {mailFailed ? (
+            {mailFailed && !devOtp ? (
               <p className="auth-form-error" role="alert">
-                We could not send that email just now. Use Resend code, or try
-                again shortly.
+                We could not email that code. Check spam, wait a minute, then
+                tap Resend. If you keep seeing this, the From address on the
+                host must be a domain verified in Resend.
+              </p>
+            ) : null}
+            {devOtp ? (
+              <p className="auth-form-success" role="status">
+                This local app is not using the online Resend keys. Your
+                verification code is <strong>{devOtp}</strong>.
               </p>
             ) : null}
           </div>

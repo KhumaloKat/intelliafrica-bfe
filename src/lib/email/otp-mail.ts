@@ -22,7 +22,7 @@ async function deliver(
 ): Promise<OtpSendResult> {
   if (!isOtpEmailConfigured()) {
     logDevOtp(kind, input.email, input.otpCode);
-    return { sent: false, reason: "Set RESEND_API_KEY and RESEND_FROM." };
+    return { sent: false, reason: "Email sending is not configured on this server." };
   }
 
   const result = await sendAccountOtpEmail({
