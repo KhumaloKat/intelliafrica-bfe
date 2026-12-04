@@ -1515,7 +1515,11 @@ html {
   color: var(--ia-card-fg);
 }
 
-.ia-site section.contact-us #contact button {
+.ia-site section.contact-us #contact button,
+.ia-site section.contact-us .auth-resend-form button,
+.ia-site .auth-text-button {
+  -webkit-appearance: none;
+  appearance: none;
   background: var(--ia-accent);
   color: var(--ia-on-accent);
   font-weight: 700;
@@ -1525,7 +1529,9 @@ html {
     box-shadow 0.2s ease;
 }
 
-.ia-site section.contact-us #contact button:hover {
+.ia-site section.contact-us #contact button:hover,
+.ia-site section.contact-us .auth-resend-form button:hover,
+.ia-site .auth-text-button:hover {
   background: var(--ia-accent-hover);
   opacity: 1;
   transform: translateY(-2px);

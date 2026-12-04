@@ -6,19 +6,42 @@ export type ResendSendResult = { ok: true } | { ok: false; reason: string };
 
 const DEFAULT_FROM = "IntelliAfrica Academy <onboarding@resend.dev>";
 
+function cleanEnv(value: string | undefined) {
+  return (value ?? "").trim().replace(/^['"]+|['"]+$/g, "").trim();
+}
+
+function firstEnv(...keys: string[]) {
+  for (const key of keys) {
+    const value = cleanEnv(process.env[key]);
+    if (value) {
+      return value;
+    }
+  }
+  return "";
+}
+
+function normalizeFrom(from: string) {
+  if (!from) {
+    return DEFAULT_FROM;
+  }
+  if (from.includes("<") && from.includes("@") && from.includes(">")) {
+    return from;
+  }
+  if (from.includes("@")) {
+    return `IntelliAfrica Academy <${from}>`;
+  }
+  return DEFAULT_FROM;
+}
+
 function getResendConfig() {
-  const apiKey = process.env.RESEND_API_KEY?.trim() ?? "";
-  const from =
-    process.env.RESEND_FROM?.trim() ||
-    process.env.EMAIL_FROM?.trim() ||
-    (apiKey ? DEFAULT_FROM : "");
+  const apiKey = firstEnv("RESEND_API_KEY");
+  const from = normalizeFrom(
+    firstEnv("RESEND_FROM", "EMAIL_FROM", "MAIL_FROM", "FROM"),
+  );
   return {
     apiKey,
     from,
-    to:
-      process.env.CONTACT_TO_EMAIL?.trim() ||
-      process.env.CONTACT_EMAIL?.trim() ||
-      "",
+    to: firstEnv("CONTACT_TO_EMAIL", "CONTACT_EMAIL", "CONTACT_TO"),
   };
 }
 
@@ -56,10 +79,11 @@ async function sendMail({
     return { ok: false, reason: "No recipient address is set." };
   }
 
+  const sender = from || DEFAULT_FROM;
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from: from || DEFAULT_FROM,
+      from: sender,
       to: [to],
       ...(replyTo ? { replyTo } : {}),
       subject,
@@ -67,8 +91,9 @@ async function sendMail({
       html,
     });
     if (error) {
-      console.error("[resend]", error);
-      return { ok: false, reason: error.message };
+      const fromDomain = sender.split("@").at(-1)?.replace(">", "") ?? "";
+      console.error("[resend]", { fromDomain, error });
+      return { ok: false, reason: publicResendReason(error.message) };
     }
     return { ok: true };
   } catch (error) {
@@ -252,6 +277,14 @@ export async function sendQuoteEmail({
       <p>This quote is from IntelliAfrica Academy.</p>
     `,
   });
+}
+
+function publicResendReason(message: string) {
+  const text = message.trim();
+  if (/not verified/i.test(text) || /testing emails/i.test(text)) {
+    return "Resend rejected the From address. Use a sender on a domain verified in Resend, not Gmail or the unverified site domain.";
+  }
+  return text || "Could not send the email.";
 }
 
 function escapeHtml(value: string) {

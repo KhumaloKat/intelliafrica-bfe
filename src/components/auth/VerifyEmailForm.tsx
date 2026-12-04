@@ -42,9 +42,8 @@ export function VerifyEmailForm({
             </p>
             {mailFailed && !devOtp ? (
               <p className="auth-form-error" role="alert">
-                We could not email that code. Check spam, wait a minute, then
-                tap Resend. If you keep seeing this, the From address on the
-                host must be a domain verified in Resend.
+                We could not email that code. Tap Resend code and the exact
+                reason will show under the button.
               </p>
             ) : null}
             {devOtp ? (
@@ -75,14 +74,14 @@ export function VerifyEmailForm({
           </div>
         </div>
       </form>
-      <form action={resendAction}>
+      <form className="auth-resend-form" action={resendAction}>
         <input type="hidden" name="email" value={email} />
-        <p className="auth-form-copy">
-          Didn&apos;t receive it?{" "}
-          <button type="submit" className="auth-text-button" disabled={resending || !email}>
+        <p className="auth-form-copy">Didn&apos;t receive it?</p>
+        <fieldset>
+          <button type="submit" className="button auth-text-button" disabled={resending || !email}>
             {resending ? "Sending..." : "Resend code"}
           </button>
-        </p>
+        </fieldset>
         {resendState.error ? (
           <p className="auth-form-error" role="alert">
             {resendState.error}
